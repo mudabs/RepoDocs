@@ -4,6 +4,8 @@ Turn a GitHub repository into an interactive architecture diagram. Paste a repos
 
 RepoDocs is based on [GitDiagram](https://github.com/ahmedkhaleel2004/gitdiagram) by Ahmed Khaleel, used under the MIT License. See [LICENSE](LICENSE).
 
+It continues the earlier RepoDocs project (a deterministic, evidence-first documentation tool), whose code, issues and history are now at [mudabs/RepoDocs-Plan](https://github.com/mudabs/RepoDocs-Plan).
+
 ## Features
 
 - **Architecture diagrams** of public repositories, with an explanation of the system.
