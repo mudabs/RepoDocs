@@ -65,12 +65,12 @@ describe("MainCard", () => {
     render(<MainCard />);
 
     // A real link (search engines follow it), not a submit button.
-    const exampleButton = screen.getByRole("link", { name: "FastAPI" });
-    expect(exampleButton).toHaveAttribute("href", "/fastapi/fastapi");
+    const exampleButton = screen.getByRole("link", { name: "Ollama" });
+    expect(exampleButton).toHaveAttribute("href", "/ollama/ollama");
 
     fireEvent.click(exampleButton);
 
-    expect(push).toHaveBeenCalledWith("/fastapi/fastapi");
+    expect(push).toHaveBeenCalledWith("/ollama/ollama");
     expect(
       screen.queryByText(
         "Please enter a valid GitHub repository URL or owner/repo",

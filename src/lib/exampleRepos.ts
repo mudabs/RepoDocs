@@ -1,8 +1,8 @@
 export const exampleRepos = {
-  FastAPI: "/fastapi/fastapi",
-  Proctor: "/mudabs/proctor",
-  Flask: "/pallets/flask",
-  Monkeytype: "/monkeytypegame/monkeytype",
+  Ollama: "/ollama/ollama",
+  Excalidraw: "/excalidraw/excalidraw",
+  Tauri: "/tauri-apps/tauri",
+  Django: "/django/django",
 };
 
 function normalizePathSegment(value: string) {

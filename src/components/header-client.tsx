@@ -79,7 +79,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
 
   return (
     <header className="border-[hsl(var(--border))] sm:border-b dark:border-[hsl(var(--border))]">
-      <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-8">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-8 lg:px-12">
         <Link href="/" className="flex items-center">
           <span className="font-[family-name:var(--font-display)] text-[clamp(1.4rem,6vw,1.65rem)] font-semibold tracking-tight text-[hsl(var(--foreground))]">
             Repo<span className="text-[hsl(var(--neo-link))] italic">Docs</span>
