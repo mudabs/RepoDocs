@@ -8,7 +8,7 @@ import { JsonLd } from "~/components/json-ld";
 import HomePage from "./page";
 
 describe("home page", () => {
-  it("describes RepoDocs as a free web application", () => {
+  it("describes SourceTour as a free web application", () => {
     const children = (
       HomePage().props as { children: ReactNode[] }
     ).children.filter(isValidElement);

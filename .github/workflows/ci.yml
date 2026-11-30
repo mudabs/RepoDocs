@@ -100,7 +100,7 @@ jobs:
       - name: Performance budgets
         run: bun run perf:budget
       - name: Standalone container build
-        run: docker build --tag repodocs-ci .
+        run: docker build --tag sourcetour-ci .
 
   # The live-presence Cloudflare Worker has its own lockfile and tsconfig, and
   # the app's lint, typecheck and knip skip it.

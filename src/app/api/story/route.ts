@@ -197,7 +197,7 @@ export async function POST(request: Request): Promise<Response> {
         sourceText: source.text,
       }),
       schema: storyOutputSchema,
-      schemaName: "repodocs_story",
+      schemaName: "sourcetour_story",
       apiKey: credentials.apiKey,
       reasoningEffort: "low",
       signal: request.signal,

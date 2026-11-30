@@ -64,7 +64,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${SITE_URL}${repositoryPath}`,
-      siteName: "RepoDocs",
+      siteName: "SourceTour",
       type: "article",
       images: [image],
     },

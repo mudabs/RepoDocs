@@ -17,7 +17,7 @@ const HOME_DESCRIPTION = VIDEOS_ENABLED
   : "Turn any GitHub repository into an interactive architecture diagram for quick codebase understanding.";
 
 export const metadata: Metadata = {
-  title: "RepoDocs - Visualize Any GitHub Repository",
+  title: "SourceTour - Visualize Any GitHub Repository",
   description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
@@ -31,7 +31,7 @@ const applicationJsonLd = {
     {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/#app`,
-      name: "RepoDocs",
+      name: "SourceTour",
       url: SITE_URL,
       description: `${HOME_DESCRIPTION}`,
       applicationCategory: "DeveloperApplication",
@@ -57,7 +57,7 @@ const applicationJsonLd = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "RepoDocs",
+      name: "SourceTour",
       url: SITE_URL,
     },
   ],

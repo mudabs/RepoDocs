@@ -1,10 +1,10 @@
-# RepoDocs
+# SourceTour
 
-Turn a GitHub repository into an interactive architecture diagram. Paste a repository URL; RepoDocs reads its file tree, README and sampled source, and draws the main parts and how they connect. Click a part to open its code.
+Turn a GitHub repository into an interactive architecture diagram. Paste a repository URL; SourceTour reads its file tree, README and sampled source, and draws the main parts and how they connect. Click a part to open its code.
 
-RepoDocs is based on [GitDiagram](https://github.com/ahmedkhaleel2004/gitdiagram) by Ahmed Khaleel, used under the MIT License. See [LICENSE](LICENSE).
+SourceTour is based on [GitDiagram](https://github.com/ahmedkhaleel2004/gitdiagram) by Ahmed Khaleel, used under the MIT License. See [LICENSE](LICENSE).
 
-It continues the earlier RepoDocs project (a deterministic, evidence-first documentation tool), whose code, issues and history are now at [mudabs/RepoDocs-Plan](https://github.com/mudabs/RepoDocs-Plan).
+It continues an earlier project of mine (a deterministic, evidence-first documentation tool), whose code, issues and history are now at [mudabs/RepoDocs-Plan](https://github.com/mudabs/RepoDocs-Plan).
 
 ## Features
 
@@ -24,7 +24,7 @@ cp .env.example .env   # fill in the keys; never commit .env
 bun run dev            # http://localhost:3000
 ```
 
-RepoDocs settings in `.env`:
+SourceTour settings in `.env`:
 
 - `NEXT_PUBLIC_SITE_URL`: where the site is served (default `http://localhost:3000`).
 - `NEXT_PUBLIC_GITHUB_REPO_URL`: the source repository linked from the header.

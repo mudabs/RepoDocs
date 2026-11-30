@@ -32,7 +32,7 @@ export function getProvider(overrideProvider?: string): AIProvider {
 }
 
 /**
- * The provider one generation runs on. Meta only ever runs on RepoDocs's own
+ * The provider one generation runs on. Meta only ever runs on SourceTour's own
  * key: the key a visitor saves is an OpenAI key, so their generation goes to
  * OpenAI whatever the server uses for its own.
  */
@@ -66,7 +66,7 @@ export function supportsTextVerbosity(
 /**
  * The standard lane, unless GENERATION_FAST_LANE=1: Fast mode costs double and
  * measured about 3 s quicker on a whole diagram (8.3 s against 11.5 s, see
- * experiments/diagram-haiku). It is funded by RepoDocs, never silently
+ * experiments/diagram-haiku). It is funded by SourceTour, never silently
  * charged to a user's key.
  */
 export function getGenerationServiceTier(params: {

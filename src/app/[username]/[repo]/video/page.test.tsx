@@ -55,7 +55,7 @@ describe("video watch page without a video", () => {
   it("keeps the page out of search and does not promise a video", async () => {
     const metadata = await generateMetadata({ params });
     expect(metadata.robots).toEqual({ index: false, follow: true });
-    expect(metadata.title).toBe("acme/demo video tour | RepoDocs");
+    expect(metadata.title).toBe("acme/demo video tour | SourceTour");
     expect(metadata.openGraph).toMatchObject({ type: "website" });
     expect(metadata.openGraph).not.toHaveProperty("videos");
   });
@@ -75,7 +75,9 @@ describe("video watch page with a video", () => {
   it("previews the stored poster and MP4", async () => {
     const metadata = await generateMetadata({ params });
     expect(metadata.robots).toBeUndefined();
-    expect(metadata.title).toBe("acme/demo, explained in a minute | RepoDocs");
+    expect(metadata.title).toBe(
+      "acme/demo, explained in a minute | SourceTour",
+    );
     expect(metadata.description).toBe(
       "Demo draws diagrams. It reads the code first.",
     );

@@ -82,7 +82,7 @@ export default function SelfHostPage() {
 
       <Section heading="1. Get the code">
         <Code>{`git clone ${GITHUB_REPO_URL}.git
-cd ${GITHUB_REPO_URL.split("/").pop() ?? "RepoDocs"}
+cd ${GITHUB_REPO_URL.split("/").pop() ?? "SourceTour"}
 bun install
 cp .env.example .env`}</Code>
       </Section>
@@ -138,9 +138,9 @@ bun run start`}</Code>
           start with <code>NEXT_PUBLIC_</code> are compiled in, so pass them as
           build arguments.
         </p>
-        <Code>{`docker build -t repodocs \\
+        <Code>{`docker build -t sourcetour \\
   --build-arg NEXT_PUBLIC_SITE_URL=https://your.domain .
-docker run --env-file .env -p 3000:3000 repodocs`}</Code>
+docker run --env-file .env -p 3000:3000 sourcetour`}</Code>
       </Section>
 
       <Section heading="Private repositories">

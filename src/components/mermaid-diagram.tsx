@@ -114,7 +114,7 @@ const MermaidChart = ({
       );
 
       try {
-        const renderId = `repodocs-${Math.random().toString(36).slice(2)}`;
+        const renderId = `sourcetour-${Math.random().toString(36).slice(2)}`;
         const safeChart = themeDiagramTones(
           sanitizeMermaidSourceForRender(chart),
           isDark,

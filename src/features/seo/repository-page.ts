@@ -65,12 +65,12 @@ export function repositoryJsonLd(params: {
   const site = {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: "RepoDocs",
+    name: "SourceTour",
     url: SITE_URL,
   };
   const publisher = {
     "@type": "Organization",
-    name: "RepoDocs",
+    name: "SourceTour",
     url: SITE_URL,
   };
   const page = readout
@@ -123,7 +123,7 @@ export function repositoryJsonLd(params: {
           {
             "@type": "ListItem",
             position: 1,
-            name: "RepoDocs",
+            name: "SourceTour",
             item: SITE_URL,
           },
           ...(hub

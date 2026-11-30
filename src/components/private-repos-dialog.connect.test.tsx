@@ -118,7 +118,7 @@ describe("private repositories dialog with Continue with GitHub", () => {
     );
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "RepoDocs can’t see this repository yet.",
+      "SourceTour can’t see this repository yet.",
     );
     expect(
       screen.getByRole("link", { name: /Choose repositories on GitHub/u }),

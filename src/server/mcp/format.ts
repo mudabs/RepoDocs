@@ -139,7 +139,7 @@ export function formatDiagram(
       : null,
   ].filter(Boolean);
   const lines = [
-    `# Architecture of ${artifact.username}/${artifact.repo} (RepoDocs)`,
+    `# Architecture of ${artifact.username}/${artifact.repo} (SourceTour)`,
     "",
     `Interactive diagram: ${diagramUrl(ref)} (zoomable; every component links to its source on GitHub)`,
   ];
@@ -176,9 +176,9 @@ export function formatMissingDiagram(
   similar: BrowseIndexEntry[],
 ): string {
   const lines = [
-    `RepoDocs has no diagram of ${ref.username}/${ref.repo} yet.`,
+    `SourceTour has no diagram of ${ref.username}/${ref.repo} yet.`,
     "",
-    `To make one, open ${diagramUrl(ref)} in a browser: if the repository is public, RepoDocs makes its architecture diagram there, usually in about a minute. Then call get_repository_diagram again to read it.`,
+    `To make one, open ${diagramUrl(ref)} in a browser: if the repository is public, SourceTour makes its architecture diagram there, usually in about a minute. Then call get_repository_diagram again to read it.`,
     "",
     "This tool never starts a generation itself. Check the owner/repo spelling if the repository should already have one.",
   ];
@@ -199,7 +199,7 @@ export function formatSearchResults(
 ): string {
   if (!entries.length)
     return [
-      `No stored RepoDocs diagrams match "${query}".`,
+      `No stored SourceTour diagrams match "${query}".`,
       "",
       'Search matches part of "owner/repo" (for example "fastapi" or "vercel/"). Any public repository can still get a diagram: call get_repository_diagram with its owner/repo for the link that generates one.',
     ].join("\n");
@@ -208,7 +208,7 @@ export function formatSearchResults(
       ? `${entries.length} of ${total.toLocaleString("en-US")}, most-starred first`
       : `${entries.length}`;
   return [
-    `RepoDocs diagrams matching "${query}" (${shown}):`,
+    `SourceTour diagrams matching "${query}" (${shown}):`,
     "",
     ...formatEntries(entries),
     "",
@@ -228,7 +228,7 @@ export function formatVideo(video: VideoArtifact): string {
     .map((beat) => inline(beat.narration))
     .filter(Boolean);
   return [
-    `# Explainer video of ${ref.username}/${ref.repo} (RepoDocs)`,
+    `# Explainer video of ${ref.username}/${ref.repo} (SourceTour)`,
     "",
     `Title: ${inline(video.plan.title)}`,
     `Watch: ${videoUrl(ref)}`,
@@ -246,7 +246,7 @@ export function formatVideo(video: VideoArtifact): string {
 /** get_explainer_video's answer when no video exists. */
 export function formatMissingVideo(ref: RepositoryRef): string {
   return [
-    `RepoDocs has no explainer video of ${ref.username}/${ref.repo} yet.`,
+    `SourceTour has no explainer video of ${ref.username}/${ref.repo} yet.`,
     "",
     `Videos are made on the website, not through this tool: open ${videoUrl(ref)} in a browser to see whether one can be made. The architecture diagram is available through get_repository_diagram.`,
   ].join("\n");

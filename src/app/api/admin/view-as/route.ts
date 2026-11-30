@@ -39,7 +39,7 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = await parseSameOriginJsonRequest(request, {
     schema: requestSchema,
     maxBytes: 256,
-    crossOriginError: "Change settings from RepoDocs.",
+    crossOriginError: "Change settings from SourceTour.",
   });
   if (!parsed.success) return parsed.response;
   const { country } = parsed.data;

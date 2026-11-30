@@ -11,7 +11,7 @@ import { GITHUB_REPO_URL, SITE_URL } from "~/lib/site";
 import { chunkReloadScript } from "~/lib/chunk-reload";
 
 export const metadata: Metadata = {
-  title: "RepoDocs",
+  title: "SourceTour",
   description:
     "Turn any GitHub repository into an interactive diagram for visualization in seconds.",
   metadataBase: new URL(SITE_URL),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "software development",
     "open source",
     "open source software",
-    "repodocs",
+    "sourcetour",
   ],
   authors: [{ name: "mudabs", url: GITHUB_REPO_URL }],
   creator: "mudabs",
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: "RepoDocs - Repository to Diagram in Seconds",
+    title: "SourceTour - Repository to Diagram in Seconds",
     description:
       "Turn any GitHub repository into an interactive diagram for visualization.",
-    siteName: "RepoDocs",
+    siteName: "SourceTour",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RepoDocs - Repository to Diagram in Seconds",
+    title: "SourceTour - Repository to Diagram in Seconds",
     description:
       "Turn any GitHub repository into an interactive diagram for visualization.",
   },

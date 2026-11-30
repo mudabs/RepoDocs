@@ -2,7 +2,7 @@
 @config "../../tailwind.config.ts";
 @layer base {
   :root {
-    /* RepoDocs editorial theme: warm paper, ink text, one teal accent, thin rules. */
+    /* SourceTour editorial theme: warm paper, ink text, one teal accent, thin rules. */
     --background: 43 45% 96%;
     --foreground: 40 6% 10%;
     --popover: 45 100% 99%;
@@ -642,7 +642,7 @@
   }
 }
 
-/* RepoDocs editorial overrides: replaces the inherited thick borders and hard offset shadows with thin rules. */
+/* SourceTour editorial overrides: replaces the inherited thick borders and hard offset shadows with thin rules. */
 @layer components {
   .neo-panel,
   .dark .neo-panel {

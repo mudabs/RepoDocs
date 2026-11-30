@@ -6,7 +6,7 @@ import type { DiagramGraph } from "~/features/diagram/graph";
 import type { StorageLocation } from "~/server/storage/cache-key";
 
 /**
- * The story of a diagram (RepoDocs): a plain-language summary, a guided tour whose steps point at parts of the
+ * The story of a diagram (SourceTour): a plain-language summary, a guided tour whose steps point at parts of the
  * diagram, and a short explanation of each part. The model writes the text; this module decides what is kept.
  * Steps and parts may only name nodes that exist in the stored graph, and a citation counts only when it is a
  * file the model was shown. A part's explanation is "grounded" only when it cites one of its own files.

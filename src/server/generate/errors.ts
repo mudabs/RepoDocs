@@ -42,9 +42,9 @@ export function rethrowAsUpstreamProviderError(error: unknown): never {
 }
 
 const DEFAULT_OPENAI_KEY_QUOTA_EXHAUSTED_ERROR =
-  "RepoDocs's default OpenAI key is temporarily unavailable because its upstream API quota is exhausted. I'm a solo student engineer running this free and open source, so please try again later or use your own OpenAI API key.";
+  "SourceTour's default OpenAI key is temporarily unavailable because its upstream API quota is exhausted. I'm a solo student engineer running this free and open source, so please try again later or use your own OpenAI API key.";
 const DEFAULT_META_KEY_BILLING_ERROR =
-  "RepoDocs's default AI key is temporarily unavailable because its upstream credit is used up. I'm a solo student engineer running this free and open source, so please try again later or use your own OpenAI API key.";
+  "SourceTour's default AI key is temporarily unavailable because its upstream credit is used up. I'm a solo student engineer running this free and open source, so please try again later or use your own OpenAI API key.";
 const REDACTED_UPSTREAM_ERROR =
   "The AI provider returned an error while generating this diagram. Please retry.";
 

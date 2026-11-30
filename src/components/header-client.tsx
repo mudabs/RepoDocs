@@ -82,7 +82,8 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-8 lg:px-12">
         <Link href="/" className="flex items-center">
           <span className="font-[family-name:var(--font-display)] text-[clamp(1.4rem,6vw,1.65rem)] font-semibold tracking-tight text-[hsl(var(--foreground))]">
-            Repo<span className="text-[hsl(var(--neo-link))] italic">Docs</span>
+            Source
+            <span className="text-[hsl(var(--neo-link))] italic">Tour</span>
           </span>
         </Link>
         <div className="flex items-center gap-2 sm:hidden">

@@ -108,7 +108,7 @@ export default function MainCard() {
                   className={buttonClasses(
                     "outline",
                     `${CHIP_CLASS} ${
-                      name === "RepoDocs" ? "hidden sm:inline-flex" : ""
+                      name === "SourceTour" ? "hidden sm:inline-flex" : ""
                     }`,
                   )}
                   onClick={(e) => handleExampleClick(path, e)}

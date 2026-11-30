@@ -82,7 +82,7 @@ async function render(request: Request, visitor: Visitor): Promise<Response> {
   const parsed = await parseSameOriginJsonRequest(request, {
     schema: requestSchema,
     maxBytes: 1024,
-    crossOriginError: "Video downloads must come from RepoDocs.",
+    crossOriginError: "Video downloads must come from SourceTour.",
   });
   if (!parsed.success) return parsed.response;
   const { username, repo, format, v } = parsed.data;

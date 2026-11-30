@@ -10,7 +10,7 @@ export function useStarReminder() {
 
     if (!hasShownStarReminder) {
       const timeoutId = setTimeout(() => {
-        toast("Enjoying RepoDocs?", {
+        toast("Enjoying SourceTour?", {
           className: "star-reminder-toast",
           action: {
             label: "Star ★",

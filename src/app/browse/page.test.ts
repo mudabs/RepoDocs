@@ -13,7 +13,7 @@ describe("browse metadata", () => {
   it("lets a plain page of the newest diagrams be its own canonical", async () => {
     const page = await metadataFor({ page: "3" });
     expect(page.alternates?.canonical).toBe("/browse?page=3");
-    expect(page.title).toBe("Browse Diagrams, page 3 | RepoDocs");
+    expect(page.title).toBe("Browse Diagrams, page 3 | SourceTour");
     expect((await metadataFor({})).alternates?.canonical).toBe("/browse");
   });
 

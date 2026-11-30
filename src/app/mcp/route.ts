@@ -1,6 +1,6 @@
 import { handleMcpRequest } from "~/server/mcp/handler";
 
-// RepoDocs's remote MCP server: https://gitdiagram.com/mcp (see
+// SourceTour's remote MCP server: https://gitdiagram.com/mcp (see
 // src/server/mcp/). Stateless streamable HTTP; public and read-only.
 
 export const runtime = "nodejs";

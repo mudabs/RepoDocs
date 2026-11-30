@@ -5,23 +5,23 @@ import { CONTACT_LINE } from "~/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What RepoDocs collects, why, and who it is shared with.",
+  description: "What SourceTour collects, why, and who it is shared with.",
   alternates: { canonical: "/privacy" },
 };
 
 const sections: TextPageSection[] = [
   {
-    heading: "What RepoDocs reads",
+    heading: "What SourceTour reads",
     body: [
-      "When you ask for a diagram or video, RepoDocs reads that repository's file tree, README and a few source files through the GitHub API. Diagrams and videos of public repositories are stored and shown to anyone who opens the same repository.",
+      "When you ask for a diagram or video, SourceTour reads that repository's file tree, README and a few source files through the GitHub API. Diagrams and videos of public repositories are stored and shown to anyone who opens the same repository.",
       "For a private repository you supply your own GitHub token. The token is sent with each request and never saved on our servers; the diagram is stored in a separate private location that only that token can reach.",
     ],
   },
   {
     heading: "AI assistants (ChatGPT, Codex, Claude and other MCP apps)",
     body: [
-      "When an AI assistant uses RepoDocs through its MCP server (/mcp) or the RepoDocs plugin, RepoDocs receives only what the assistant sends to its tools: a repository name or GitHub link, or a search term. It needs no account or sign-in, never receives your chat, and only returns diagrams, explanations and videos of public repositories that are already stored. In ChatGPT, the diagram is shown in an interactive view that opens links only on github.com and this site.",
-      "To apply rate limits, RepoDocs uses the caller's IP address and, when ChatGPT sends one, its anonymized user ID, which is hashed before use. Those rate-limit counters expire within an hour. We keep daily totals of tool calls per tool and per assistant app (such as chatgpt or codex) for 120 days, without IP addresses or user IDs. Our live dashboard briefly shows each call's tool, the public repository it was about and an approximate location derived from the IP address; these notices are held for at most a day and never written to a database.",
+      "When an AI assistant uses SourceTour through its MCP server (/mcp) or the SourceTour plugin, SourceTour receives only what the assistant sends to its tools: a repository name or GitHub link, or a search term. It needs no account or sign-in, never receives your chat, and only returns diagrams, explanations and videos of public repositories that are already stored. In ChatGPT, the diagram is shown in an interactive view that opens links only on github.com and this site.",
+      "To apply rate limits, SourceTour uses the caller's IP address and, when ChatGPT sends one, its anonymized user ID, which is hashed before use. Those rate-limit counters expire within an hour. We keep daily totals of tool calls per tool and per assistant app (such as chatgpt or codex) for 120 days, without IP addresses or user IDs. Our live dashboard briefly shows each call's tool, the public repository it was about and an approximate location derived from the IP address; these notices are held for at most a day and never written to a database.",
     ],
   },
   {

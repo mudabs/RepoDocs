@@ -139,7 +139,7 @@ describe("connections list", () => {
     const toggle = screen.getByRole("button", { name: /Connections/ });
     expect(toggle).toHaveTextContent("2, not checked");
     fireEvent.click(toggle);
-    expect(screen.getByText(/made before RepoDocs checked/)).toBeVisible();
+    expect(screen.getByText(/made before SourceTour checked/)).toBeVisible();
     expect(screen.queryByText(/inferred/)).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });

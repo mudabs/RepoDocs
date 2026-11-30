@@ -174,7 +174,7 @@ export function RepositoryReadout({
         </p>
       )}
       <p className={styles.meta}>
-        Drawn by RepoDocs
+        Drawn by SourceTour
         {date && (
           <>
             {" "}

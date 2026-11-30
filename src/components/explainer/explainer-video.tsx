@@ -169,7 +169,7 @@ function MakingLine({ model, repo }: { model?: string; repo: string }) {
     );
   return (
     <>
-      {director ?? "RepoDocs"} reads {repo}, writes a script and designs every
+      {director ?? "SourceTour"} reads {repo}, writes a script and designs every
       scene while the narration is recorded.{" "}
       {model?.startsWith("gpt-")
         ? "Usually a minute or two."

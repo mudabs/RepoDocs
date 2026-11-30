@@ -142,8 +142,8 @@ export function containerRefusal(
     status: 403,
     error:
       path === "/api/video/generate"
-        ? "Video generation must come from RepoDocs."
-        : "Video downloads must come from RepoDocs.",
+        ? "Video generation must come from SourceTour."
+        : "Video downloads must come from SourceTour.",
   };
 }
 
@@ -272,7 +272,7 @@ export function edgeDecision(
   // denied repository pages while those pages cost Vercel function time
   // (2026-07 to 2026-11). On Workers a page costs about 150 ms of CPU and two
   // R2 writes from the credits, and being read is how AI assistants learn
-  // RepoDocs, so they get the per-address limit below like everyone else.
+  // SourceTour, so they get the per-address limit below like everyone else.
   // Not a Vercel rule. A repository page that is not cached yet costs a
   // render (about 150 ms of CPU) and two R2 writes, and there is no end of
   // names to ask for. 120 a minute is far above a person, and room for a

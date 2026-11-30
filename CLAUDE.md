@@ -1,4 +1,4 @@
-# RepoDocs (web)
+# SourceTour (web)
 
 A fork of GitDiagram (MIT, Copyright (c) 2024 Ahmed Khaleel); keep his notice in `LICENSE`.
 

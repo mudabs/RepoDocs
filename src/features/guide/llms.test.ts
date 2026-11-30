@@ -7,7 +7,7 @@ describe("llms.txt", () => {
     const text = llmsText({ videos: true });
     const lines = text.split("\n");
 
-    expect(lines[0]).toBe("# RepoDocs");
+    expect(lines[0]).toBe("# SourceTour");
     expect(lines[2]!.startsWith("> ")).toBe(true);
     expect(text).toContain(
       "For https://github.com/{owner}/{repo}, open https://gitdiagram.com/{owner}/{repo}.",
