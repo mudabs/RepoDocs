@@ -9,6 +9,10 @@ export function Footer() {
         <span className="text-base font-medium text-black sm:text-sm dark:text-neutral-100">
           {SITE_NAME}
           <span className="mx-2 text-black dark:text-neutral-100">/</span>
+          <Link href="/self-host" className="neo-link hover:underline">
+            Self-host
+          </Link>
+          <span className="mx-2 text-black dark:text-neutral-100">/</span>
           <Link href="/advertise" className="neo-link hover:underline">
             Advertise
           </Link>

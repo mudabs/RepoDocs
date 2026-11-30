@@ -56,6 +56,15 @@ describe("credential dialogs", () => {
     });
   });
 
+  it("links self-hosting to the instructions page, not the repository", async () => {
+    render(<ApiKeyDialog isOpen onClose={vi.fn()} />);
+    await waitFor(() => expect(mocks.getCredentialStatus).toHaveBeenCalled());
+    expect(screen.getByRole("link", { name: "self-host" })).toHaveAttribute(
+      "href",
+      "/self-host",
+    );
+  });
+
   it("saves an OpenAI key without ever pre-filling the secret", async () => {
     const onClose = vi.fn();
     const onSaved = vi.fn();

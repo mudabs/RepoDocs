@@ -8,7 +8,6 @@ import type {
   CredentialStatus,
 } from "~/features/credentials/api";
 import { useCredentialSetting } from "~/hooks/use-credential-setting";
-import { GITHUB_REPO_URL } from "~/lib/site";
 
 import controls from "./generation/workspace.module.css";
 import {
@@ -118,7 +117,7 @@ export function CredentialDialog({
       <p className="mt-2 leading-relaxed">
         {dataUsage} You can also{" "}
         <a
-          href={GITHUB_REPO_URL}
+          href="/self-host"
           target="_blank"
           rel="noopener noreferrer"
           className="neo-link underline"
