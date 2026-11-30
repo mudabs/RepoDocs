@@ -63,7 +63,7 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
           <Input
             id="repository-input"
             placeholder="owner/repo or GitHub URL"
-            className="neo-input h-14 min-w-0 flex-1 rounded-md px-4 py-0 text-base font-bold placeholder:text-base placeholder:font-normal placeholder:text-gray-700 sm:h-10 sm:px-4 sm:py-6 sm:text-lg sm:placeholder:text-lg dark:placeholder:text-neutral-400"
+            className="neo-input h-14 min-w-0 flex-1 rounded-md px-4 py-0 text-base font-bold placeholder:text-base placeholder:font-normal placeholder:text-[hsl(var(--muted-foreground))] sm:h-10 sm:px-4 sm:py-6 sm:text-lg sm:placeholder:text-lg"
             value={repoUrl}
             onChange={(e) => setRepoUrl(e.target.value)}
             aria-describedby={error ? "repository-input-error" : undefined}
@@ -95,7 +95,7 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
 
         <div className="space-y-4">
           <div className="flex items-center gap-2.5 sm:block sm:space-y-3">
-            <div className="shrink-0 text-sm font-medium text-gray-700 sm:text-base dark:text-neutral-300">
+            <div className="shrink-0 text-sm font-medium text-[hsl(var(--muted-foreground))] sm:text-base">
               <span className="sm:hidden">Try:</span>
               <span className="hidden sm:inline">
                 Try these example repositories:
@@ -121,7 +121,7 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
           </div>
           {recent.length > 0 && (
             <div className="flex items-center gap-2.5 sm:block sm:space-y-3">
-              <div className="shrink-0 text-sm font-medium text-gray-700 sm:text-base dark:text-neutral-300">
+              <div className="shrink-0 text-sm font-medium text-[hsl(var(--muted-foreground))] sm:text-base">
                 <span className="sm:hidden">Recent:</span>
                 <span className="hidden sm:inline">Your recent diagrams:</span>
               </div>
@@ -151,7 +151,7 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
                   variant="outline"
                   title="Clear recent diagrams"
                   aria-label="Clear recent diagrams"
-                  className="size-9 shrink-0 border-2 border-[hsl(var(--border))] bg-transparent p-0 text-black hover:bg-indigo-300 sm:size-10 dark:border-[hsl(var(--border))] dark:bg-transparent dark:text-[hsl(var(--foreground))] dark:hover:bg-[hsl(var(--neo-panel-muted))]"
+                  className="size-9 shrink-0 border-2 border-[hsl(var(--border))] bg-transparent p-0 text-black hover:bg-[hsl(var(--neo-subtle))] sm:size-10 dark:border-[hsl(var(--border))] dark:bg-transparent dark:text-[hsl(var(--foreground))] dark:hover:bg-[hsl(var(--neo-panel-muted))]"
                   onClick={clearRecentDiagrams}
                 >
                   <X aria-hidden="true" />

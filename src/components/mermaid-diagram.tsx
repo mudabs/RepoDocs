@@ -14,6 +14,7 @@ import {
 import {
   buildMermaidConfig,
   MERMAID_SVG_SANITIZE_OPTIONS,
+  themeDiagramTones,
 } from "~/features/diagram/mermaid-config";
 import {
   enforceSafeMermaidLinks,
@@ -113,8 +114,11 @@ const MermaidChart = ({
       );
 
       try {
-        const renderId = `gitdiagram-${Math.random().toString(36).slice(2)}`;
-        const safeChart = sanitizeMermaidSourceForRender(chart);
+        const renderId = `repodocs-${Math.random().toString(36).slice(2)}`;
+        const safeChart = themeDiagramTones(
+          sanitizeMermaidSourceForRender(chart),
+          isDark,
+        );
         const { svg, bindFunctions } = await withDomNodesSerializingSafely(() =>
           mermaid.render(renderId, safeChart, renderTarget),
         );

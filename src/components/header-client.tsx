@@ -42,7 +42,7 @@ function DesktopStarCount({ starCount }: HeaderClientProps) {
 
   return (
     <span className="flex items-center gap-1">
-      <span className="text-amber-400 dark:text-[hsl(var(--neo-link))]">★</span>
+      <span className="text-[hsl(var(--neo-link))]">★</span>
       {formatStarCount(count)}
     </span>
   );
@@ -53,7 +53,7 @@ function MobileMenuStarCount({ starCount }: HeaderClientProps) {
   if (count === null) return null;
 
   return (
-    <span className="text-xs tracking-[0.12em] text-[hsl(var(--neo-soft-text))] uppercase dark:text-neutral-300">
+    <span className="text-xs tracking-[0.12em] text-[hsl(var(--neo-soft-text))] uppercase">
       {formatStarCount(count)}
     </span>
   );
@@ -81,13 +81,8 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
     <header className="border-[hsl(var(--border))] sm:border-b dark:border-[hsl(var(--border))]">
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center">
-          <span className="text-[clamp(1.25rem,6vw,1.5rem)] font-semibold sm:text-xl">
-            <span className="text-black transition-colors duration-200 hover:text-gray-600 dark:text-white dark:hover:text-[hsl(var(--neo-button-hover))]">
-              Repo
-            </span>
-            <span className="text-indigo-600 transition-colors duration-200 hover:text-indigo-500 dark:text-[hsl(var(--neo-button))] dark:hover:text-[hsl(var(--neo-button-hover))]">
-              Docs
-            </span>
+          <span className="font-[family-name:var(--font-display)] text-[clamp(1.4rem,6vw,1.65rem)] font-semibold tracking-tight text-[hsl(var(--foreground))]">
+            Repo<span className="text-[hsl(var(--neo-link))] italic">Docs</span>
           </span>
         </Link>
         <div className="flex items-center gap-2 sm:hidden">
@@ -98,9 +93,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
             >
               <GitHubIcon className="h-4 w-4" />
               <span className="flex items-center gap-1">
-                <span className="text-amber-400 dark:text-[hsl(var(--neo-link))]">
-                  ★
-                </span>
+                <span className="text-[hsl(var(--neo-link))]">★</span>
                 <Suspense fallback="GitHub">
                   <MobileStarCount starCount={starCount} />
                 </Suspense>
@@ -135,7 +128,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
           {VIDEOS_ENABLED && (
             <Link
               href="/videos"
-              className="flex items-center gap-1.5 text-sm font-semibold text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+              className="flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--foreground))] transition-colors duration-150 hover:text-[hsl(var(--neo-link))]"
             >
               Videos
               <NewBadge />
@@ -143,7 +136,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
           )}
           <Link
             href="/browse"
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-[hsl(var(--foreground))] transition-colors duration-150 hover:text-[hsl(var(--neo-link))]"
           >
             Browse
           </Link>
@@ -152,7 +145,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
             onFocus={() => void loadApiKeyDialog()}
             onPointerEnter={() => void loadApiKeyDialog()}
             onClick={() => setIsApiKeyDialogOpen(true)}
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-[hsl(var(--foreground))] transition-colors duration-150 hover:text-[hsl(var(--neo-link))]"
           >
             API Key
           </button>
@@ -161,14 +154,14 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
             onFocus={() => void loadPrivateReposDialog()}
             onPointerEnter={() => void loadPrivateReposDialog()}
             onClick={() => setIsPrivateReposDialogOpen(true)}
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-[hsl(var(--foreground))] transition-colors duration-150 hover:text-[hsl(var(--neo-link))]"
           >
             Private Repos
           </button>
           <ThemeToggle />
           <Link
             href={GITHUB_REPO_URL}
-            className="flex items-center gap-1 text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 sm:gap-2 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="flex items-center gap-1 text-sm font-medium text-[hsl(var(--foreground))] transition-colors duration-150 hover:text-[hsl(var(--neo-link))] sm:gap-2"
           >
             <GitHubIcon className="h-5 w-5" />
             <span className="hidden sm:inline">GitHub</span>

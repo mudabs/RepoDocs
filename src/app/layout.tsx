@@ -1,6 +1,7 @@
 import "~/styles/globals.css";
 
 import { GeistSans } from "geist/font/sans";
+import { Newsreader } from "next/font/google";
 import { type Metadata } from "next";
 import { Header } from "~/components/header";
 import { Footer } from "~/components/footer";
@@ -66,6 +67,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Serif display face for headings (editorial theme).
+const display = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -73,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable}`}
+      className={`${GeistSans.variable} ${display.variable}`}
     >
       <head>
         {/* Before any chunk loads: reload once if one fails (see chunk-reload.ts). */}

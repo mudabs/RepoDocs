@@ -9,6 +9,7 @@ import {
 import {
   buildMermaidConfig,
   MERMAID_SVG_SANITIZE_OPTIONS,
+  themeDiagramTones,
 } from "~/features/diagram/mermaid-config";
 import {
   enforceSafeMermaidLinks,
@@ -194,7 +195,10 @@ async function renderDiagram(current: DiagramViewPayload) {
     const { svg } = await withDomNodesSerializingSafely(() =>
       mermaid.render(
         `gitdiagram-${render}`,
-        sanitizeMermaidSourceForRender(current.mermaid ?? ""),
+        themeDiagramTones(
+          sanitizeMermaidSourceForRender(current.mermaid ?? ""),
+          theme === "dark",
+        ),
         target,
       ),
     );

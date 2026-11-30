@@ -110,7 +110,7 @@ export default function HomePage() {
           <p>
             {VIDEOS_ENABLED
               ? "Turn any GitHub repository into an interactive diagram or explainer video."
-              : "Turn any GitHub repository into an interactive diagram for visualization."}
+              : "Turn any GitHub repository into an interactive diagram, then read the story of how its parts work together."}
           </p>
         </div>
       </div>

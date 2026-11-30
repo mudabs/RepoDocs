@@ -2,7 +2,7 @@
   margin: 0 auto 20px;
   max-width: 880px;
   border: 1px solid hsl(var(--border));
-  border-radius: 14px;
+  border-radius: 8px;
   background: hsl(var(--neo-panel));
   padding: 20px 22px;
   color: hsl(var(--foreground));
@@ -70,13 +70,13 @@
 .primary {
   border-color: transparent;
   background: hsl(var(--neo-button));
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--neo-button-text));
 }
 
 .controls .primary {
   border-color: transparent;
   background: hsl(var(--neo-button));
-  color: hsl(var(--primary-foreground));
+  color: hsl(var(--neo-button-text));
 }
 
 .primary:disabled {
