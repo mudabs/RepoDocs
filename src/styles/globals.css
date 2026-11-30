@@ -715,3 +715,21 @@
     }
   }
 }
+
+/* Story tour: the parts a step talks about stay bright; the rest fade (repository-story.tsx). */
+svg.rd-story-dimmed g.node,
+svg.rd-story-dimmed g.edgePaths path,
+svg.rd-story-dimmed g.edgeLabels g {
+  opacity: 0.25;
+  transition: opacity 200ms var(--ease-out);
+}
+svg.rd-story-dimmed g.node.rd-story-focus {
+  opacity: 1;
+}
+svg g.node.rd-story-focus rect,
+svg g.node.rd-story-focus path,
+svg g.node.rd-story-focus polygon,
+svg g.node.rd-story-focus circle {
+  stroke: hsl(var(--neo-button)) !important;
+  stroke-width: 2.5px !important;
+}

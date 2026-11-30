@@ -68,7 +68,7 @@ const readStarCount = unstable_cache(
     const data = (await response.json()) as GitHubRepoResponse;
     return data.stargazers_count;
   },
-  ["github-star-count-v2"],
+  ["github-star-count-v3", SOURCE_REPO_URL],
   { revalidate: STAR_COUNT_REVALIDATE_SECONDS },
 );
 

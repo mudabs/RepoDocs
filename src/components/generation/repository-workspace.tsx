@@ -18,6 +18,7 @@ import { DiagramMetadata } from "./diagram-metadata";
 import { GenerationFeedback } from "./generation-feedback";
 import { RepositorySource } from "./repository-source";
 import { RepositoryToolbar } from "./repository-toolbar";
+import { RepositoryStory } from "./repository-story";
 import { useDiagramPresentation } from "./use-diagram-presentation";
 import styles from "./workspace.module.css";
 
@@ -237,6 +238,11 @@ export function RepositoryWorkspace({
       <span className="sr-only" role="status">
         {announcement}
       </span>
+      <RepositoryStory
+        repository={repository}
+        getSvg={getSvg}
+        enabled={Boolean(presented) && ready && !active}
+      />
       <div
         className={styles.diagram}
         data-zooming={zooming}
