@@ -35,7 +35,6 @@ const REQUESTS = [
   { path: "/browse", body: "html" },
   { path: "/videos", body: "html" },
   { path: "/reels", body: "html" },
-  { path: "/advertise", body: "html" },
   { path: "/visualize-codebase", body: "html" },
   { path: "/privacy", body: "html" },
   { path: "/terms", body: "html" },
@@ -47,12 +46,10 @@ const REQUESTS = [
   { path: "/this-owner-does-not-exist-0/nor-this-repo", body: "html" },
   { path: "/no-such-page", body: "html" },
   // Redirects
-  { path: "/sponsor", body: "none" },
   { path: "/watch", body: "none" },
   { path: "/AhmedKhaleel2004/GitDiagram?utm_source=x", body: "none" },
   { path: `${REPO}/tree/main/src`, body: "none" },
   { path: `${REPO}/twitter-image`, body: "none" },
-  { path: "/out/sent", body: "none" },
   // Search engines and agents
   { path: "/robots.txt", body: "text" },
   { path: "/sitemap.xml", body: "none" },
@@ -84,14 +81,12 @@ const REQUESTS = [
   { path: "/favicon.ico", body: "size" },
   { path: "/diagram-badge.svg", body: "text" },
   { path: "/video-badge.svg", body: "text" },
-  { path: "/sponsors/sent-logo.png", body: "size" },
   { path: "/video-engine/stage.html", body: "text" },
   { path: "/video-engine/stage.js", body: "text" },
   { path: "/video-engine/engine.css", body: "text" },
   { path: "/mcp-app/diagram-view.js", body: "none" },
   // APIs
   { path: "/api/healthz", body: "json", jsonIgnore: ["*"] },
-  { path: "/api/sponsor", body: "json", jsonIgnore: ["*"] },
   { path: "/api/analytics-context", body: "json" },
   {
     path: "/api/video?username=ahmedkhaleel2004&repo=gitdiagram",

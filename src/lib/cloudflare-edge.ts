@@ -200,8 +200,6 @@ const OWN_FIRST_SEGMENTS = new Set([
   "mcp-app",
   ".well-known",
   "video-engine",
-  "sponsors",
-  "sponsor-previews",
   "og-fonts",
   // The comparison pages (/compare/{tool}). GitHub reserves the name, so no
   // owner is called "compare".

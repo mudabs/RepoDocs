@@ -63,7 +63,7 @@ const sections: TextPageSection[] = [
   {
     heading: "Email",
     body: [
-      "If you email us or send feedback, we keep that conversation to reply to you. We don't sell personal data or use it for advertising. Sponsors see only aggregate numbers, such as clicks on their placement.",
+      "If you email us or send feedback, we keep that conversation to reply to you. We don't sell personal data or use it for advertising.",
     ],
   },
   {

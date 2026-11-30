@@ -29,10 +29,9 @@ RepoDocs settings in `.env`:
 - `NEXT_PUBLIC_SITE_URL`: where the site is served (default `http://localhost:3000`).
 - `NEXT_PUBLIC_GITHUB_REPO_URL`: the source repository linked from the header.
 - `NEXT_PUBLIC_CONTACT_EMAIL`: the address shown on the support, privacy and terms pages.
-- `NEXT_PUBLIC_SPONSORS_ENABLED=1`: shows sponsor slots. The bookings in `src/lib/sponsor-campaign.ts` are inherited from GitDiagram; replace them with your own first.
 
 ## Before going public
 
 - Write your own terms and privacy policy (`src/app/terms`, `src/app/privacy`); the current text is inherited.
-- Review the inherited long-form pages (compare, guides, reports, advertise), which describe GitDiagram.
+- Review the inherited long-form pages (compare, guides, reports), which describe GitDiagram.
 - Upstream deployment workflows are kept in `.github/workflows-disabled/` and do not run. CI (`.github/workflows/ci.yml`) runs on every push and pull request.

@@ -13,7 +13,7 @@ export const SITEMAP_PAGE_SIZE = 40_000;
 /**
  * How many sitemap pages hold `routeCount` listed pages (repositories and
  * video watch pages) plus the `fixedRouteCount` fixed ones at the top of the
- * first page (/, /browse, /advertise, and /videos while videos are on). The
+ * first page (/, /browse, and /videos while videos are on). The
  * sitemap's generateSitemaps is the one caller; robots.txt lists what it
  * returns.
  */

@@ -8,8 +8,8 @@ import { GITHUB_REPO_URL, SITE_URL } from "~/lib/site";
 import { cn } from "~/lib/utils";
 import { VIDEOS_ENABLED } from "~/lib/video-flag";
 
-// The server-rendered parts (the header's star count, which sponsor campaign
-// is scheduled) refresh every five minutes instead of freezing at build time.
+// The server-rendered parts (the header's star count) refresh every five
+// minutes instead of freezing at build time.
 export const revalidate = 300;
 
 const HOME_DESCRIPTION = VIDEOS_ENABLED

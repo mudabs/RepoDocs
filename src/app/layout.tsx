@@ -7,8 +7,6 @@ import { Header } from "~/components/header";
 import { Footer } from "~/components/footer";
 import { LivePresence } from "~/components/live-presence";
 import { CSPostHogProvider } from "./providers";
-import { SponsorCampaignProvider } from "~/hooks/use-sponsor-campaign";
-import { renderedSponsorSchedule } from "~/lib/sponsor-campaign";
 import { GITHUB_REPO_URL, SITE_URL } from "~/lib/site";
 import { chunkReloadScript } from "~/lib/chunk-reload";
 
@@ -89,11 +87,9 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         <CSPostHogProvider>
-          <SponsorCampaignProvider {...renderedSponsorSchedule()}>
-            <Header />
-            <div className="flex-grow">{children}</div>
-            <Footer />
-          </SponsorCampaignProvider>
+          <Header />
+          <div className="flex-grow">{children}</div>
+          <Footer />
           <LivePresence />
         </CSPostHogProvider>
       </body>

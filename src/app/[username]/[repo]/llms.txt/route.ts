@@ -1,8 +1,7 @@
 import { repositoryMarkdownResponse } from "~/server/repository-markdown";
 
 // The repository page as Markdown, for agents. src/proxy.ts rewrites
-// /{owner}/{repo}.md and `Accept: text/markdown` requests for the page here
-// (or to ./[sponsor] while a sponsor has the Markdown placement).
+// /{owner}/{repo}.md and `Accept: text/markdown` requests for the page here.
 
 // Keep equal to REPOSITORY_MARKDOWN_REVALIDATE (Next reads a literal).
 export const revalidate = 21600;

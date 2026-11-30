@@ -8,8 +8,8 @@ export const SITE_URL = (
 export const GITHUB_REPO_URL =
   process.env.NEXT_PUBLIC_GITHUB_REPO_URL ||
   "https://github.com/mudabs/RepoDocs";
-// Where visitors write for support, privacy or advertising. Set NEXT_PUBLIC_CONTACT_EMAIL before going public.
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+// Where visitors write for support or privacy. Set NEXT_PUBLIC_CONTACT_EMAIL before going public.
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 export const CONTACT_LINE = CONTACT_EMAIL
   ? `email ${CONTACT_EMAIL}`
   : "contact the site operator";

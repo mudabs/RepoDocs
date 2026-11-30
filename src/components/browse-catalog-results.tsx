@@ -21,7 +21,6 @@ import {
   type HoverPreviewState,
   type HoverPreviewStatus,
 } from "~/components/browse-catalog-shared";
-import { SponsorCatalogRow } from "~/components/sponsor-slot";
 import { useHydrated } from "~/hooks/use-hydrated";
 
 interface BrowseCatalogResultsProps {
@@ -106,11 +105,11 @@ export function BrowseCatalogResults({
             </tr>
           </thead>
           <tbody className="block lg:table-row-group">
-            {result.items.flatMap((item, index) => {
+            {result.items.map((item) => {
               const diagramPath = `/${encodeURIComponent(item.username)}/${encodeURIComponent(item.repo)}`;
               const githubPath = `https://github.com/${item.username}/${item.repo}`;
 
-              const row = (
+              return (
                 <tr
                   key={`${item.username}/${item.repo}`}
                   className="block border-b border-[hsl(var(--border))]/15 align-middle last:border-b-0 lg:table-row dark:border-white/10"
@@ -172,11 +171,6 @@ export function BrowseCatalogResults({
                   </td>
                 </tr>
               );
-              // Its own stable key keeps the ad row mounted while searches,
-              // filters, sorting and paging replace the listings around it.
-              return index === 1
-                ? [<SponsorCatalogRow key="sponsor" />, row]
-                : [row];
             })}
           </tbody>
         </table>

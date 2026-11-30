@@ -94,7 +94,7 @@ describe("robots.txt", () => {
       allow: string | string[];
       disallow: string[];
     }>;
-    const [everyone, , ai] = rules;
+    const [everyone, ai] = rules;
     expect(ai!.userAgent).toEqual(
       expect.arrayContaining([
         "OAI-SearchBot",
@@ -113,24 +113,8 @@ describe("robots.txt", () => {
     expect(ai!.allow).toEqual(everyone!.allow);
     expect(ai!.disallow).toEqual(everyone!.disallow);
     // No crawler is kept off repository pages any more.
-    expect(rules).toHaveLength(3);
+    expect(rules).toHaveLength(2);
     expect(JSON.stringify(rules)).not.toContain("/*/*");
-  });
-
-  it("lets search engines fetch sponsor links so they see noindex", async () => {
-    const [everyone, search] = (await robots()).rules as Array<{
-      userAgent: string[];
-      allow: string[];
-      disallow: string[];
-    }>;
-    expect(search!.userAgent).toEqual(["Googlebot", "bingbot"]);
-    expect(search!.allow).toEqual(everyone!.allow);
-    expect(search!.disallow).toEqual([
-      "/api/",
-      "/phx9a/",
-      "/api/video/file?*format=still",
-    ]);
-    expect(everyone!.disallow).toContain("/out/");
   });
 
   it("lists every sitemap shard, video pages included", async () => {

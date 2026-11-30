@@ -12,10 +12,6 @@ export function Footer() {
           <Link href="/self-host" className="neo-link hover:underline">
             Self-host
           </Link>
-          <span className="mx-2 text-black dark:text-neutral-100">/</span>
-          <Link href="/advertise" className="neo-link hover:underline">
-            Advertise
-          </Link>
         </span>
       </div>
     </footer>

@@ -15,7 +15,7 @@
 //   firewall's rules for it, with next.config.js's headers and 304s;
 // - a page it does not hold, with one hop to the placed server
 //   (`gitdiagram-server`), which hands over its cache entry or renders;
-// - the two calls every page makes (`/api/sponsor`, `/api/analytics-context`).
+// - the call every page makes (`/api/analytics-context`).
 // It also refuses what the firewall refuses outright (a blocked crawler, a
 // scanner's path) and counts known crawlers on the pages it answers. A
 // request the Next.js proxy would answer or rewrite itself (a Markdown twin,
@@ -50,10 +50,6 @@ import {
   plainPageKey,
 } from "../src/lib/colo-cache";
 import { entersProxy, proxyDecision } from "../src/lib/proxy-rules";
-import {
-  SPONSOR_ANSWER_HEADERS,
-  sponsorAnswer,
-} from "../src/lib/sponsor-campaign";
 
 interface Fetcher {
   fetch(request: Request): Promise<Response>;
@@ -72,7 +68,6 @@ interface Env extends RateLimits {
   SERVER?: Fetcher;
   /** See cloudflare/worker.ts; here it pins the rechecks. */
   SERVER_VERSION_OVERRIDE?: string;
-  SPONSOR_PREVIEW_CAMPAIGN?: string;
   NEXT_INC_CACHE_R2_PREFIX?: string;
   UPSTASH_REDIS_REST_URL?: string;
   UPSTASH_REDIS_REST_TOKEN?: string;
@@ -245,11 +240,6 @@ async function ownAnswer(
   if (request.method !== "GET" || url.hostname === `www.${SITE_HOSTNAME}`)
     return null;
   const path = url.pathname.replace(/\/+$/, "");
-  if (path === "/api/sponsor")
-    return Response.json(
-      sponsorAnswer(url.hostname, Date.now(), env.SPONSOR_PREVIEW_CAMPAIGN),
-      { headers: SPONSOR_ANSWER_HEADERS },
-    );
   if (path === "/api/analytics-context")
     return Response.json(
       analyticsContext(

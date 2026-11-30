@@ -7,7 +7,6 @@ import { Input } from "~/components/ui/input";
 import { Button, buttonClasses } from "~/components/ui/button";
 import { exampleRepos } from "~/lib/exampleRepos";
 import { parseGitHubRepoUrl } from "~/features/diagram/github-url";
-import { SponsorSlot } from "~/components/sponsor-slot";
 import {
   clearRecentDiagrams,
   useRecentDiagrams,
@@ -21,7 +20,7 @@ const CHIP_CLASS =
  * The home page's repository form, with example repositories and, once this
  * browser has opened some, its recent public diagrams.
  */
-export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
+export default function MainCard() {
   const [repoUrl, setRepoUrl] = useState("");
   const recent = useRecentDiagrams();
   const [error, setError] = useState("");
@@ -158,12 +157,6 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
                 </Button>
               </div>
             </div>
-          )}
-          {sponsor && (
-            <SponsorSlot
-              surface="home"
-              className="max-[389px]:mt-7 max-sm:mt-10"
-            />
           )}
         </div>
       </form>

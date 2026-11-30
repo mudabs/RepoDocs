@@ -22,10 +22,6 @@ import { handler as routingLayer } from "../.open-next/middleware/handler.mjs";
 import siteHeaders from "../.open-next/site-headers.json";
 import { agentFetchCommands } from "../src/lib/agent-families";
 import {
-  SPONSOR_ANSWER_HEADERS,
-  sponsorAnswer,
-} from "../src/lib/sponsor-campaign";
-import {
   CRON_ROUTES,
   analyticsContext,
   containerRefusal,
@@ -106,7 +102,6 @@ interface Env extends RateLimits, RenderEnv {
    * rendering come from the same build.
    */
   SERVER_VERSION_OVERRIDE?: string;
-  SPONSOR_PREVIEW_CAMPAIGN?: string;
   UPSTASH_REDIS_REST_URL?: string;
   UPSTASH_REDIS_REST_TOKEN?: string;
   CRON_SECRET?: string;
@@ -193,19 +188,13 @@ function proxied(
 }
 
 /**
- * Two calls every page makes that need nothing the server has: the sponsor
- * on show (the clock) and the visitor's coarse place (the request). Answered
- * here they cost no trip to the server Worker; the routes
- * (src/app/api/sponsor, src/app/api/analytics-context) share the functions.
+ * A call every page makes that needs nothing the server has: the visitor's
+ * coarse place (the request). Answered here it costs no trip to the server
+ * Worker; the route (src/app/api/analytics-context) shares the function.
  */
 function answeredHere(request: Request, env: Env, url: URL): Response | null {
   if (request.method !== "GET") return null;
   const path = url.pathname.replace(/\/+$/, "");
-  if (path === "/api/sponsor")
-    return Response.json(
-      sponsorAnswer(url.hostname, Date.now(), env.SPONSOR_PREVIEW_CAMPAIGN),
-      { headers: SPONSOR_ANSWER_HEADERS },
-    );
   if (path === "/api/analytics-context")
     return Response.json(analyticsContext(request.headers), {
       headers: { "Cache-Control": "private, no-store" },
@@ -222,7 +211,7 @@ const handler = {
   fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
     return runWithCloudflareRequestContext(request, env, ctx, async () => {
       const url = new URL(request.url);
-      // next/image's default loader (the sponsor pictures on /advertise).
+      // next/image's default loader.
       if (url.pathname === IMAGE_PATH)
         return handleImageRequest(url, request.headers, env);
       const incoming = proxied(request, env, ctx, url);
