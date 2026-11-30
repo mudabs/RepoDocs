@@ -305,6 +305,28 @@ export async function migrateBrowseIndexToAtomicV3(): Promise<number> {
   });
 }
 
+/**
+ * Creates the browse index on a new install, from the diagrams queued so far.
+ * Every other write requires an existing index, so that a missing read can
+ * never replace a real index with a near-empty one; this is the one explicit
+ * step that may start from nothing. With an index already there, it only
+ * applies the queue, like the drain.
+ */
+export async function createBrowseIndex(): Promise<number> {
+  return withDistributedLock({
+    key: PUBLIC_BROWSE_INDEX_LOCK_KEY,
+    ttlMs: BROWSE_INDEX_LOCK_TTL_MS,
+    waitMs: BROWSE_INDEX_LOCK_WAIT_MS,
+    callback: async () =>
+      (
+        await materializePendingBrowseIndex({
+          generation: randomUUID(),
+          requireExistingIndex: false,
+        })
+      ).length,
+  });
+}
+
 async function readStoredBrowseIndexWith(
   getGzipJsonObjectFn: ReadJsonObjectFn,
   getJsonObjectFn: ReadJsonObjectFn,

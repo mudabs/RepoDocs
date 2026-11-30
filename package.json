@@ -17,6 +17,7 @@
     "start": "next start",
     "quota:today": "bun scripts/complimentary-quota-today.mjs",
     "browse:migrate-index": "bun scripts/migrate-browse-index.ts",
+    "browse:create-index": "bun scripts/create-browse-index.ts",
     "diagram:delete": "bun scripts/delete-diagram.ts",
     "report:fetch": "bun scripts/architecture-report/fetch.ts",
     "report:compute": "bun scripts/architecture-report/compute.ts",

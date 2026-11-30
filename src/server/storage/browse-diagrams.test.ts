@@ -27,6 +27,7 @@ vi.mock("~/server/storage/r2", () => storageMocks);
 import {
   applyBrowseIndexLanguages,
   BrowseIndexNotFoundError,
+  createBrowseIndex,
   getBrowsePage,
   migrateBrowseIndexToAtomicV3,
   readBrowseIndex,
@@ -564,6 +565,43 @@ describe("browse diagram storage", () => {
     );
     expect(storageMocks.putGzipJsonObject).not.toHaveBeenCalled();
     expect(pendingEntries).toHaveLength(1);
+  });
+
+  it("creates the index on a new install from the diagrams already queued", async () => {
+    pendingEntries = [
+      {
+        field: "acme/demo",
+        serialized: "pending|acme/demo",
+        entry: {
+          username: "acme",
+          repo: "demo",
+          lastSuccessfulAt: "2026-03-29T12:00:00.000Z",
+          stargazerCount: 42,
+        },
+      },
+    ];
+
+    await expect(createBrowseIndex()).resolves.toBe(1);
+    expect(gzipObjects.get(V3_MANIFEST_KEY)).toMatchObject({
+      version: 3,
+      total: 1,
+      entries: [expect.objectContaining({ username: "acme", repo: "demo" })],
+    });
+    expect(pendingEntries).toHaveLength(0);
+  });
+
+  it("only applies the queue when an index already exists", async () => {
+    seedAtomicIndex([
+      {
+        username: "acme",
+        repo: "demo",
+        lastSuccessfulAt: "2026-03-29T12:00:00.000Z",
+        stargazerCount: 42,
+      },
+    ]);
+
+    await expect(createBrowseIndex()).resolves.toBe(1);
+    expect(storageMocks.putGzipJsonObject).not.toHaveBeenCalled();
   });
 
   it("supports recent and star sorting, search, filtering, and pagination", async () => {

@@ -103,6 +103,8 @@ bun run dev
 
 The application is available at [http://localhost:3000](http://localhost:3000). Next.js Route Handlers under `/api/generate/*` run in the same process.
 
+On a new install, create the browse index once with `bun run browse:create-index`. Every other write to the index requires one to exist (so a failed read can never replace it), and until it does the Browse page reports the index as unavailable.
+
 For a production-mode local check:
 
 ```bash

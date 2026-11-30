@@ -123,6 +123,11 @@ bun run start`}</Code>
           your own install, generations use your OpenAI key; the per-IP limits
           in <code>.env.example</code> still apply unless you change them.
         </p>
+        <p>
+          Once storage is set up, create the browse index (run it once per
+          install; the Browse page lists diagrams from it):
+        </p>
+        <Code>{`bun run browse:create-index`}</Code>
       </Section>
 
       <Section heading="4. Put it on a server">
