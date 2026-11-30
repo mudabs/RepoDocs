@@ -187,7 +187,7 @@ const MermaidChart = ({
             : "touch-pan-x touch-pan-y touch-pinch-zoom",
           (zoomingEnabled || fitToContainer) && "overflow-hidden",
           zoomingEnabled &&
-            "cursor-grab rounded-xl border border-black/12 bg-white/30 select-none data-[dragging=true]:cursor-grabbing dark:border-white/12 dark:bg-white/[0.03] [&_*]:select-none",
+            "cursor-grab rounded-xl border border-[hsl(var(--border))]/12 bg-white/30 select-none data-[dragging=true]:cursor-grabbing dark:border-white/12 dark:bg-white/[0.03] [&_*]:select-none",
         )}
         onClickCapture={handleClickCapture}
         onDragStart={handleDragStart}

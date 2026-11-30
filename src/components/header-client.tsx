@@ -78,14 +78,14 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
     pathname === "/" || isBrowsePage || pathname === "/videos";
 
   return (
-    <header className="border-black sm:border-b-[3px] dark:border-black">
+    <header className="border-[hsl(var(--border))] sm:border-b dark:border-[hsl(var(--border))]">
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-8">
         <Link href="/" className="flex items-center">
           <span className="text-[clamp(1.25rem,6vw,1.5rem)] font-semibold sm:text-xl">
             <span className="text-black transition-colors duration-200 hover:text-gray-600 dark:text-white dark:hover:text-[hsl(var(--neo-button-hover))]">
               Repo
             </span>
-            <span className="text-purple-600 transition-colors duration-200 hover:text-purple-500 dark:text-[hsl(var(--neo-button))] dark:hover:text-[hsl(var(--neo-button-hover))]">
+            <span className="text-indigo-600 transition-colors duration-200 hover:text-indigo-500 dark:text-[hsl(var(--neo-button))] dark:hover:text-[hsl(var(--neo-button-hover))]">
               Docs
             </span>
           </span>
@@ -135,7 +135,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
           {VIDEOS_ENABLED && (
             <Link
               href="/videos"
-              className="flex items-center gap-1.5 text-sm font-semibold text-black transition-colors duration-150 hover:text-purple-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+              className="flex items-center gap-1.5 text-sm font-semibold text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
             >
               Videos
               <NewBadge />
@@ -143,7 +143,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
           )}
           <Link
             href="/browse"
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-purple-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
           >
             Browse
           </Link>
@@ -152,7 +152,7 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
             onFocus={() => void loadApiKeyDialog()}
             onPointerEnter={() => void loadApiKeyDialog()}
             onClick={() => setIsApiKeyDialogOpen(true)}
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-purple-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
           >
             API Key
           </button>
@@ -161,14 +161,14 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
             onFocus={() => void loadPrivateReposDialog()}
             onPointerEnter={() => void loadPrivateReposDialog()}
             onClick={() => setIsPrivateReposDialogOpen(true)}
-            className="text-sm font-medium text-black transition-colors duration-150 hover:text-purple-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
           >
             Private Repos
           </button>
           <ThemeToggle />
           <Link
             href={GITHUB_REPO_URL}
-            className="flex items-center gap-1 text-sm font-medium text-black transition-colors duration-150 hover:text-purple-600 sm:gap-2 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
+            className="flex items-center gap-1 text-sm font-medium text-black transition-colors duration-150 hover:text-indigo-600 sm:gap-2 dark:text-neutral-200 dark:hover:text-[hsl(var(--neo-link-hover))]"
           >
             <GitHubIcon className="h-5 w-5" />
             <span className="hidden sm:inline">GitHub</span>

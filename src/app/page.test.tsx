@@ -8,7 +8,7 @@ import { JsonLd } from "~/components/json-ld";
 import HomePage from "./page";
 
 describe("home page", () => {
-  it("describes RepoDocs as a free web application with the URL trick", () => {
+  it("describes RepoDocs as a free web application", () => {
     const children = (
       HomePage().props as { children: ReactNode[] }
     ).children.filter(isValidElement);
@@ -23,9 +23,7 @@ describe("home page", () => {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     });
-    expect(app!.description).toContain(
-      'Replace "hub" with "diagram" in any GitHub URL',
-    );
+    expect(app!.description).not.toContain("hub");
     // No FAQPage: the home page shows no questions.
     expect(
       script!.props.data["@graph"].some((node) => node["@type"] === "FAQPage"),

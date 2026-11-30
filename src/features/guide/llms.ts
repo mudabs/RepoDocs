@@ -34,7 +34,7 @@ import {
 } from "~/features/architecture-hubs/content";
 import { HUBS_PATH } from "~/features/architecture-hubs/hubs";
 
-// /llms.txt (https://llmstxt.org): what GitDiagram is and how an agent uses
+// /llms.txt (https://llmstxt.org): what RepoDocs is and how an agent uses
 // it, as Markdown. /llms-full.txt adds the whole guide.
 
 const EXAMPLES = [
@@ -46,9 +46,9 @@ const EXAMPLES = [
 
 function llmsBody({ videos }: { videos: boolean }): string[] {
   return [
-    "# GitDiagram",
+    "# RepoDocs",
     "",
-    `> GitDiagram turns any GitHub repository into an interactive architecture diagram${videos ? " and a narrated video tour of about a minute" : ""}. Replace "hub" with "diagram" in a GitHub URL: https://github.com/{owner}/{repo} becomes ${SITE_URL}/{owner}/{repo}. Free, nothing to install.`,
+    `> RepoDocs turns any GitHub repository into an interactive architecture diagram${videos ? " and a narrated video tour of about a minute" : ""}. For https://github.com/{owner}/{repo}, open ${SITE_URL}/{owner}/{repo}. Nothing to install.`,
     "",
     "Each diagram is made by an AI model from the repository's file tree, README and up to 12 source files: a short written overview, then a graph of the main components (grouped, at most 34) with labeled connections, checked against the real file tree and compiled to Mermaid. Every component links to its file or folder on GitHub. Diagrams are stored and shared, so a repository that has one opens instantly; others take about a minute to make in the browser. Private repositories need the owner's GitHub token and are never served to agents.",
     "",
@@ -96,7 +96,7 @@ function llmsBody({ videos }: { videos: boolean }): string[] {
     ...(videos
       ? [`- [Explainer videos](${SITE_URL}/videos): narrated video tours.`]
       : []),
-    `- [Source code](${GITHUB_REPO_URL}): GitDiagram is open source.`,
+    `- [Source code](${GITHUB_REPO_URL}): RepoDocs is open source.`,
     `- [Privacy policy](${SITE_URL}/privacy)`,
   ];
 }

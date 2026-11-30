@@ -20,7 +20,7 @@ const sections: TextPageSection[] = [
   {
     heading: "AI assistants (ChatGPT, Codex, Claude and other MCP apps)",
     body: [
-      "When an AI assistant uses RepoDocs through its MCP server (this site/mcp) or the RepoDocs plugin, RepoDocs receives only what the assistant sends to its tools: a repository name or GitHub link, or a search term. It needs no account or sign-in, never receives your chat, and only returns diagrams, explanations and videos of public repositories that are already stored. In ChatGPT, the diagram is shown in an interactive view that opens links only on github.com and this site.",
+      "When an AI assistant uses RepoDocs through its MCP server (/mcp) or the RepoDocs plugin, RepoDocs receives only what the assistant sends to its tools: a repository name or GitHub link, or a search term. It needs no account or sign-in, never receives your chat, and only returns diagrams, explanations and videos of public repositories that are already stored. In ChatGPT, the diagram is shown in an interactive view that opens links only on github.com and this site.",
       "To apply rate limits, RepoDocs uses the caller's IP address and, when ChatGPT sends one, its anonymized user ID, which is hashed before use. Those rate-limit counters expire within an hour. We keep daily totals of tool calls per tool and per assistant app (such as chatgpt or codex) for 120 days, without IP addresses or user IDs. Our live dashboard briefly shows each call's tool, the public repository it was about and an approximate location derived from the IP address; these notices are held for at most a day and never written to a database.",
     ],
   },

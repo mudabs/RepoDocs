@@ -2,55 +2,56 @@
 @config "../../tailwind.config.ts";
 @layer base {
   :root {
-    --background: 269 100% 95%;
-    --foreground: 0 0% 3.9%;
+    /* RepoDocs: clean professional theme (neutral surfaces, one indigo accent). */
+    --background: 220 20% 98%;
+    --foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 0.5rem;
-    --neo-panel: 270 100% 92%;
-    --neo-panel-muted: 270 95% 88%;
-    --neo-button: 270 97% 75%;
-    --neo-button-hover: 271 90% 80%;
-    --neo-subtle: 0 0% 98%;
-    --neo-subtle-muted: 0 0% 93%;
-    --neo-link: 271 81% 55%;
-    --neo-link-hover: 271 70% 48%;
-    --neo-soft-text: 220 13% 30%;
-    --neo-input-bg: 270 92% 89%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 243 75% 59%;
+    --radius: 0.75rem;
+    --neo-panel: 0 0% 100%;
+    --neo-panel-muted: 0 0% 100%;
+    --neo-button: 243 75% 59%;
+    --neo-button-hover: 243 75% 52%;
+    --neo-subtle: 220 14% 96%;
+    --neo-subtle-muted: 0 0% 100%;
+    --neo-link: 243 75% 55%;
+    --neo-link-hover: 243 75% 45%;
+    --neo-soft-text: 215 16% 42%;
+    --neo-input-bg: 0 0% 100%;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
   .dark {
-    --background: 264 22% 9%;
-    --foreground: 270 25% 93%;
-    --popover: 264 20% 13%;
-    --popover-foreground: 270 25% 93%;
-    --primary: 270 25% 93%;
-    --primary-foreground: 264 22% 9%;
-    --muted-foreground: 270 15% 65%;
-    --accent: 264 20% 22%;
-    --accent-foreground: 270 25% 93%;
-    --border: 264 28% 22%;
-    --input: 264 22% 17%;
-    --ring: 270 85% 68%;
-    --neo-panel: 264 20% 13%;
-    --neo-panel-muted: 264 18% 17%;
-    --neo-button: 270 85% 68%;
-    --neo-button-hover: 270 90% 75%;
-    --neo-subtle: 270 35% 72%;
-    --neo-subtle-muted: 270 28% 62%;
-    --neo-link: 280 80% 72%;
-    --neo-link-hover: 275 90% 80%;
-    --neo-soft-text: 270 18% 72%;
-    --neo-input-bg: 264 24% 11%;
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 6%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 30% 16%;
+    --accent-foreground: 210 40% 96%;
+    --border: 222 25% 20%;
+    --input: 222 25% 20%;
+    --ring: 239 84% 70%;
+    --neo-panel: 222 40% 10%;
+    --neo-panel-muted: 222 40% 10%;
+    --neo-button: 239 84% 67%;
+    --neo-button-hover: 239 84% 74%;
+    --neo-subtle: 222 30% 16%;
+    --neo-subtle-muted: 222 40% 12%;
+    --neo-link: 239 84% 74%;
+    --neo-link-hover: 239 90% 82%;
+    --neo-soft-text: 215 20% 70%;
+    --neo-input-bg: 222 40% 8%;
   }
 }
 @layer base {
@@ -65,7 +66,7 @@
     color: hsl(var(--foreground));
   }
 
-  .dark body {
+  .dark body.legacy-gradient {
     background-image:
       radial-gradient(
         ellipse at 18% 5%,
@@ -636,5 +637,79 @@
   .flank-sparkle-left,
   .flank-sparkle-right {
     animation: none;
+  }
+}
+
+/* RepoDocs theme overrides: replaces the inherited thick borders and hard offset shadows. */
+@layer components {
+  .neo-panel,
+  .dark .neo-panel {
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 1rem !important;
+    background: hsl(var(--neo-panel)) !important;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06) !important;
+  }
+
+  .neo-button,
+  .dark .neo-button {
+    border: 1px solid transparent !important;
+    border-radius: 0.625rem !important;
+    background: hsl(var(--neo-button)) !important;
+    color: #fff !important;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.12) !important;
+  }
+
+  .neo-button-muted,
+  .browse-muted-button,
+  .dark .neo-button-muted,
+  .dark .browse-muted-button {
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: 0.625rem !important;
+    background: hsl(var(--neo-subtle-muted)) !important;
+    color: hsl(var(--foreground)) !important;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06) !important;
+  }
+
+  .neo-input,
+  .dark .neo-input {
+    border: 1px solid hsl(var(--input)) !important;
+    border-radius: 0.625rem !important;
+    background: hsl(var(--neo-input-bg)) !important;
+    box-shadow: none !important;
+  }
+
+  .neo-input:focus-visible {
+    border-color: hsl(var(--ring)) !important;
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.2) !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .neo-button:hover:not(:disabled),
+    .dark .neo-button:hover:not(:disabled) {
+      background: hsl(var(--neo-button-hover)) !important;
+      transform: translateY(-1px);
+    }
+
+    .neo-button-muted:hover:not(:disabled),
+    .browse-muted-button:hover:not(:disabled),
+    .dark .neo-button-muted:hover:not(:disabled),
+    .dark .browse-muted-button:hover:not(:disabled) {
+      background: hsl(var(--neo-subtle)) !important;
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (max-width: 39.9375rem) {
+    .neo-panel,
+    .dark .neo-panel {
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.04) !important;
+    }
+
+    .neo-input,
+    .neo-button,
+    .neo-button-muted,
+    .browse-muted-button {
+      box-shadow: none !important;
+    }
   }
 }

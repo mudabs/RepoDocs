@@ -2,7 +2,7 @@ import { SITE_URL } from "~/lib/site";
 import data from "./data.json";
 
 // /most-starred-repositories: one crawlable page that links the diagram of
-// every most-starred GitHub repository GitDiagram has a current diagram for.
+// every most-starred GitHub repository RepoDocs has a current diagram for.
 // Built by scripts/popular-repos/build.ts from GitHub's search API and the
 // public diagrams; nothing on it is written by hand.
 
@@ -49,7 +49,7 @@ export function popularIntro(): string {
     top && last
       ? ` They run from ${top.repository} (${formatStars(top.stars)} stars) to ${last.repository} (${formatStars(last.stars)}).`
       : "";
-  return `These are the ${count} most-starred GitHub repositories that have a current GitDiagram architecture diagram, ranked by stars (checked ${POPULAR.checked} against the ${POPULAR.githubTopChecked.toLocaleString("en-US")} most-starred repositories on GitHub).${range} Each link opens the repository's diagram: its main components, how they connect, and a link from each component to its code on GitHub, generated from the file tree, README and a sample of source files. They are AI-made overviews: check details against the source.`;
+  return `These are the ${count} most-starred GitHub repositories that have a current RepoDocs architecture diagram, ranked by stars (checked ${POPULAR.checked} against the ${POPULAR.githubTopChecked.toLocaleString("en-US")} most-starred repositories on GitHub).${range} Each link opens the repository's diagram: its main components, how they connect, and a link from each component to its code on GitHub, generated from the file tree, README and a sample of source files. They are AI-made overviews: check details against the source.`;
 }
 
 export function popularMarkdown(): string {

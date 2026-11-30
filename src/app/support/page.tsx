@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TextPage, type TextPageSection } from "~/components/text-page";
-import { CONTACT_LINE } from "~/lib/site";
+import { CONTACT_LINE, GITHUB_REPO_URL, SITE_URL } from "~/lib/site";
 
 export const metadata: Metadata = {
   title: "Support",
@@ -14,7 +14,7 @@ const sections: TextPageSection[] = [
   {
     heading: "Contact",
     body: [
-      `${CONTACT_LINE[0]!.toUpperCase()}${CONTACT_LINE.slice(1)} with the repository and what went wrong; you'll get an answer from the person who builds RepoDocs. Bugs and feature requests are also welcome as issues at github.com/ahmedkhaleel2004/gitdiagram.",
+      `${CONTACT_LINE[0]!.toUpperCase()}${CONTACT_LINE.slice(1)} with the repository and what went wrong; you'll get an answer from the person who builds RepoDocs. Bugs and feature requests are also welcome as issues at ${GITHUB_REPO_URL}.`,
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections: TextPageSection[] = [
   {
     heading: "Other AI assistants",
     body: [
-      "Any MCP client can connect to this site/mcp (streamable HTTP, no sign-in). In Claude Code: claude mcp add --transport http gitdiagram https://this site/mcp. In Codex: codex mcp add gitdiagram --url https://this site/mcp.",
+      `Any MCP client can connect to ${SITE_URL}/mcp (streamable HTTP, no sign-in). In Claude Code: claude mcp add --transport http repodocs ${SITE_URL}/mcp. In Codex: codex mcp add repodocs --url ${SITE_URL}/mcp.`,
     ],
   },
   {

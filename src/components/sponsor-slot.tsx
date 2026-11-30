@@ -124,7 +124,7 @@ export function SponsorCatalogRow() {
   return (
     <tr
       aria-label={campaign ? `Sponsored by ${campaign.sponsor}` : "Ad space"}
-      className="block border-b border-black/15 align-middle lg:table-row dark:border-white/10"
+      className="block border-b border-[hsl(var(--border))]/15 align-middle lg:table-row dark:border-white/10"
     >
       <td colSpan={4} className="block p-0 lg:table-cell">
         {campaign ? (

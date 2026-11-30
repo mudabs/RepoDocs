@@ -12,9 +12,10 @@ import { GITHUB_REPO_URL as SOURCE_REPO_URL } from "~/lib/site";
 
 // The configured source repository's API URL, or null when the link is not a repository (then no count is shown).
 const repoMatch = /github\.com\/([^/]+)\/([^/?#]+)/.exec(SOURCE_REPO_URL);
-const GITHUB_REPO_URL = repoMatch
-  ? `https://api.github.com/repos/${repoMatch[1]}/${repoMatch[2].replace(/\.git$/, "")}`
-  : null;
+const GITHUB_REPO_URL =
+  repoMatch?.[1] && repoMatch[2]
+    ? `https://api.github.com/repos/${repoMatch[1]}/${repoMatch[2].replace(/\.git$/, "")}`
+    : null;
 // The header shows this on every page, and a page's cache lifetime is the
 // shortest revalidate read while rendering it: at five minutes this capped
 // every page (repository pages are meant to keep six hours) and made the

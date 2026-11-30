@@ -24,7 +24,7 @@ export function BrowseCatalogLoadingState(props: BrowseCatalogControlsProps) {
             <col className="w-[244px] xl:w-[292px]" />
           </colgroup>
           <thead className="hidden lg:table-header-group">
-            <tr className="border-b-[3px] border-black bg-[hsl(var(--neo-panel-muted))] text-left text-sm tracking-[0.16em] uppercase dark:border-[#0d0a19] dark:bg-[hsl(var(--neo-panel-muted))]">
+            <tr className="border-b border-[hsl(var(--border))] bg-[hsl(var(--neo-panel-muted))] text-left text-sm tracking-[0.16em] uppercase dark:border-[#0d0a19] dark:bg-[hsl(var(--neo-panel-muted))]">
               <th className="px-5 py-4 font-semibold">Repository</th>
               <th className="px-5 py-4 font-semibold">Stars</th>
               <th className="px-5 py-4 font-semibold">Last Generated</th>
@@ -37,7 +37,7 @@ export function BrowseCatalogLoadingState(props: BrowseCatalogControlsProps) {
             {browseSkeletonRows.map((row) => (
               <tr
                 key={row}
-                className="block border-b border-black/15 last:border-b-0 lg:table-row dark:border-white/10"
+                className="block border-b border-[hsl(var(--border))]/15 last:border-b-0 lg:table-row dark:border-white/10"
               >
                 <td className="block px-4 pt-4 lg:table-cell lg:px-5 lg:py-5">
                   <Skeleton className="h-6 w-full max-w-[32rem]" />

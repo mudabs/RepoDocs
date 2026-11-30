@@ -33,7 +33,7 @@ const applicationJsonLd = {
       "@id": `${SITE_URL}/#app`,
       name: "RepoDocs",
       url: SITE_URL,
-      description: `${HOME_DESCRIPTION} Replace "hub" with "diagram" in any GitHub URL (github.com/owner/repo becomes gitdiagram.com/owner/repo) to open the repository's diagram.`,
+      description: `${HOME_DESCRIPTION}`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Any (web browser)",
       browserRequirements: "Requires JavaScript.",
@@ -111,10 +111,6 @@ export default function HomePage() {
             {VIDEOS_ENABLED
               ? "Turn any GitHub repository into an interactive diagram or explainer video."
               : "Turn any GitHub repository into an interactive diagram for visualization."}
-          </p>
-          <p className="hidden sm:block">
-            Or, replace &apos;hub&apos; with &apos;diagram&apos; in any GitHub
-            URL.
           </p>
         </div>
       </div>

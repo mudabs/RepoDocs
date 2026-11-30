@@ -13,7 +13,7 @@ const sections: TextPageSection[] = [
   {
     heading: "What RepoDocs is",
     body: [
-      "RepoDocs turns GitHub repositories into interactive architecture diagrams, written explanations and narrated explainer videos. The same diagrams are available to AI assistants through its MCP server (this site/mcp) and the RepoDocs plugin for ChatGPT and Codex. RepoDocs is run by Ahmed Khaleel. By using it you agree to these terms.",
+      "RepoDocs turns GitHub repositories into interactive architecture diagrams, written explanations and narrated explainer videos. The same diagrams are available to AI assistants through its MCP server (/mcp) and the RepoDocs plugin for ChatGPT and Codex. RepoDocs is run by Ahmed Khaleel. By using it you agree to these terms.",
     ],
   },
   {

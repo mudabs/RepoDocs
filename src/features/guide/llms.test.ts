@@ -7,10 +7,10 @@ describe("llms.txt", () => {
     const text = llmsText({ videos: true });
     const lines = text.split("\n");
 
-    expect(lines[0]).toBe("# GitDiagram");
+    expect(lines[0]).toBe("# RepoDocs");
     expect(lines[2]!.startsWith("> ")).toBe(true);
     expect(text).toContain(
-      "https://github.com/{owner}/{repo} becomes https://gitdiagram.com/{owner}/{repo}",
+      "For https://github.com/{owner}/{repo}, open https://gitdiagram.com/{owner}/{repo}.",
     );
     for (const heading of [
       "## For agents",
