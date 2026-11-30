@@ -35,4 +35,4 @@ RepoDocs settings in `.env`:
 
 - Write your own terms and privacy policy (`src/app/terms`, `src/app/privacy`); the current text is inherited.
 - Review the inherited long-form pages (compare, guides, reports, advertise), which describe GitDiagram.
-- Deployment workflows from upstream are kept in `.github/workflows-disabled/` and do not run.
+- Workflows from upstream, including CI, are kept in `.github/workflows-disabled/` and do not run. CI needs Redis and the TypeScript 7 toolchain before it can be re-enabled.
