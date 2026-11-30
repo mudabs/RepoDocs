@@ -167,7 +167,6 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
           )}
         </div>
       </form>
-
     </div>
   );
 }

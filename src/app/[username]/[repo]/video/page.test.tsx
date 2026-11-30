@@ -75,9 +75,7 @@ describe("video watch page with a video", () => {
   it("previews the stored poster and MP4", async () => {
     const metadata = await generateMetadata({ params });
     expect(metadata.robots).toBeUndefined();
-    expect(metadata.title).toBe(
-      "acme/demo, explained in a minute | RepoDocs",
-    );
+    expect(metadata.title).toBe("acme/demo, explained in a minute | RepoDocs");
     expect(metadata.description).toBe(
       "Demo draws diagrams. It reads the code first.",
     );

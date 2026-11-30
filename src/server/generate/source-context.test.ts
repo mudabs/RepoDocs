@@ -190,7 +190,11 @@ describe("bounded source ingestion", () => {
     const result = await fetchSourceContext({
       username: "owner",
       repo: "repo",
-      githubData: { ...repo([path]), defaultBranch: "release/v2", ref: "release/v2" },
+      githubData: {
+        ...repo([path]),
+        defaultBranch: "release/v2",
+        ref: "release/v2",
+      },
       selectedPaths: [path],
     });
     expect(result.paths).toEqual([path]);

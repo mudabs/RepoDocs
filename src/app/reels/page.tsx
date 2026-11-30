@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    creator: "@mudabs",
     images: [image("/twitter-image.png")],
   },
 };

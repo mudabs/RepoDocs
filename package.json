@@ -128,7 +128,8 @@
       "scripts/video-pipeline-test.mjs",
       "scripts/compare-hosts.mjs",
       "scripts/cf-usage.mjs",
-      "scripts/bench.mjs"
+      "scripts/bench.mjs",
+      "scripts/sync-sponsor-readme.ts"
     ],
     "ignore": [
       "experiments/**",

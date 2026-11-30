@@ -741,11 +741,17 @@ describe("pinned file links", () => {
       username: "acme",
       repo: "demo",
       branch: commit,
-      graph: { groups: [], nodes: [nodeFixture("api", "src/api/server.ts")], edges: [] },
+      graph: {
+        groups: [],
+        nodes: [nodeFixture("api", "src/api/server.ts")],
+        edges: [],
+      },
       pathTypes: new Map([["src/api/server.ts", "blob"]]),
     });
 
-    expect(diagram).toContain(`https://github.com/acme/demo/blob/${commit}/src/api/server.ts`);
+    expect(diagram).toContain(
+      `https://github.com/acme/demo/blob/${commit}/src/api/server.ts`,
+    );
     expect(diagram).not.toContain("/blob/main/");
   });
 });

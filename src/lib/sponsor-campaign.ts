@@ -144,7 +144,8 @@ export function activeSponsorCampaigns<
   // The booked campaigns above are GitDiagram's own paid sponsors. RepoDocs shows none of them
   // unless NEXT_PUBLIC_SPONSORS_ENABLED=1; replace the bookings with your own before enabling.
   if (
-    (campaigns as readonly unknown[]) === (scheduledSponsorCampaigns as readonly unknown[]) &&
+    (campaigns as readonly unknown[]) ===
+      (scheduledSponsorCampaigns as readonly unknown[]) &&
     process.env.NEXT_PUBLIC_SPONSORS_ENABLED !== "1"
   ) {
     return [];

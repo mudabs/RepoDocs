@@ -8,7 +8,7 @@ import { LivePresence } from "~/components/live-presence";
 import { CSPostHogProvider } from "./providers";
 import { SponsorCampaignProvider } from "~/hooks/use-sponsor-campaign";
 import { renderedSponsorSchedule } from "~/lib/sponsor-campaign";
-import { SITE_URL } from "~/lib/site";
+import { GITHUB_REPO_URL, SITE_URL } from "~/lib/site";
 import { chunkReloadScript } from "~/lib/chunk-reload";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "open source software",
     "repodocs",
   ],
-  authors: [{ name: "mudabs", url: "https://github.com/mudabs" }],
+  authors: [{ name: "mudabs", url: GITHUB_REPO_URL }],
   creator: "mudabs",
   openGraph: {
     type: "website",
@@ -52,7 +52,6 @@ export const metadata: Metadata = {
     title: "RepoDocs - Repository to Diagram in Seconds",
     description:
       "Turn any GitHub repository into an interactive diagram for visualization.",
-    creator: "@mudabs",
   },
   robots: {
     index: true,

@@ -581,7 +581,13 @@ async function fetchGithubData(
 
   let ref = defaultBranch;
   try {
-    ref = await getBranchCommitSha(username, repo, defaultBranch, headers, signal);
+    ref = await getBranchCommitSha(
+      username,
+      repo,
+      defaultBranch,
+      headers,
+      signal,
+    );
   } catch (error) {
     signal?.throwIfAborted();
     // Not fatal: the diagram is still right for the branch, only its links follow the branch instead of one commit.

@@ -22,22 +22,27 @@ describe("sponsor README block", () => {
     expect(await format(readme, { parser: "markdown" })).toBe(readme);
   });
 
-  it("matches the committed README for the current schedule", () => {
-    const readme = read("README.md");
-    const sponsor = readme.slice(
-      readme.indexOf("<!-- sponsor:start -->"),
-      readme.indexOf("<!-- sponsor:end -->"),
-    );
-    const campaign = /\/out\/([a-z0-9-]+)\?/.exec(sponsor)?.[1];
-    // Whichever campaign is committed, the block is exactly what the job writes.
-    const at =
-      campaign === sentCampaign.id
-        ? Date.parse(sentCampaign.startsAt)
-        : campaign === coderabbitCampaign.id
-          ? Date.parse(coderabbitCampaign.startsAt)
-          : Date.parse(coderabbitCampaign.endsAt);
-    expect(updateSponsorReadme(readme, at)).toBe(readme);
-  });
+  // RepoDocs' README carries no sponsor block (the sync workflow is disabled); check it only when one is added.
+  const committedReadme = read("README.md");
+  it.skipIf(!committedReadme.includes("<!-- sponsor:start -->"))(
+    "matches the committed README for the current schedule",
+    () => {
+      const readme = committedReadme;
+      const sponsor = readme.slice(
+        readme.indexOf("<!-- sponsor:start -->"),
+        readme.indexOf("<!-- sponsor:end -->"),
+      );
+      const campaign = /\/out\/([a-z0-9-]+)\?/.exec(sponsor)?.[1];
+      // Whichever campaign is committed, the block is exactly what the job writes.
+      const at =
+        campaign === sentCampaign.id
+          ? Date.parse(sentCampaign.startsAt)
+          : campaign === coderabbitCampaign.id
+            ? Date.parse(coderabbitCampaign.startsAt)
+            : Date.parse(coderabbitCampaign.endsAt);
+      expect(updateSponsorReadme(readme, at)).toBe(readme);
+    },
+  );
 
   it("takes the README logo width from the creative", () => {
     const readme = updateSponsorReadme(

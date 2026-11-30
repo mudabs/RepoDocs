@@ -252,9 +252,7 @@ app.ontoolresult = (result) => {
       .join("\n")
       .trim();
     payload = null;
-    showMessage(
-      text.split("\n")[0] || "RepoDocs could not load this diagram.",
-    );
+    showMessage(text.split("\n")[0] || "RepoDocs could not load this diagram.");
     return;
   }
   payload = next;

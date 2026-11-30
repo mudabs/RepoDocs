@@ -51,7 +51,7 @@ const applicationJsonLd = {
       creator: {
         "@type": "Person",
         name: "mudabs",
-        url: "https://github.com/mudabs",
+        url: GITHUB_REPO_URL,
       },
     },
     {
