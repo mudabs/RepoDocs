@@ -49,7 +49,8 @@ import type { VideoRenderEvent } from "~/features/explainer/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 800;
+// Vercel's Hobby plan caps a function at 300 s (Pro allows 800).
+export const maxDuration = 300;
 
 const requestSchema = z.strictObject({
   username: githubUsernameSchema,

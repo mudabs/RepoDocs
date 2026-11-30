@@ -44,7 +44,7 @@ vi.mock("~/server/explainer/run-journal", () => ({
 vi.mock("~/server/explainer/segments", () => ({
   isStaleRender: (error: unknown) =>
     error instanceof Error && error.message === "stale",
-  RENDER_TOTAL_DEADLINE_MS: 780_000,
+  RENDER_TOTAL_DEADLINE_MS: 290_000,
   renderMp4InSegments: mocks.renderMp4InSegments,
   remakePosterRemotely: mocks.remakePosterRemotely,
 }));

@@ -57,14 +57,14 @@ export const segmentJobSchema = z.strictObject({
 
 export type SegmentJob = z.infer<typeof segmentJobSchema>;
 
-// The render route runs for at most 800 s. The whole render (segments, the
+// The render route runs for at most 300 s (the Vercel Hobby limit). The whole render (segments, the
 // soundtrack, joining and storing) has one deadline inside that; segments get
 // a shorter one, leaving time to join the film and store it, and their
 // signatures stay valid until then, so a retry late in a render still passes.
 /** How long a whole render has, from the first segment to the stored file. */
-export const RENDER_TOTAL_DEADLINE_MS = 780_000;
+export const RENDER_TOTAL_DEADLINE_MS = 290_000;
 /** How long every segment of a render has, retries included. */
-export const RENDER_DEADLINE_MS = 700_000;
+export const RENDER_DEADLINE_MS = 250_000;
 /** One attempt at one segment; a 5 s segment normally takes well under a minute. */
 const SEGMENT_ATTEMPT_MS = 240_000;
 /** Attempts per segment that fail for real (an instance that is only busy is not one). */
