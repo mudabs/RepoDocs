@@ -13,6 +13,7 @@ import {
 function repository(paths: string[]): GithubData {
   return {
     defaultBranch: "main",
+    ref: "main",
     fileTree: paths.join("\n"),
     readme: "README",
     isPrivate: false,

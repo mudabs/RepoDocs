@@ -164,6 +164,7 @@ describe("POST /api/generate/stream", () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocks.getGithubData.mockResolvedValue({
       defaultBranch: "main",
+      ref: "main",
       fileTree: "src/index.ts",
       pathTypes: new Map([["src/index.ts", "blob"]]),
       readme: "# OpenAI Node",
@@ -968,6 +969,7 @@ describe("POST /api/generate/stream", () => {
       );
       mocks.getGithubData.mockResolvedValue({
         defaultBranch: "main",
+        ref: "main",
         fileTree: paths.join("\n"),
         pathTypes: new Map(paths.map((path) => [path, "blob"])),
         readme: "Application",

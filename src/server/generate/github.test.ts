@@ -76,7 +76,7 @@ describe("getGithubData repository input bounds", () => {
     expect(data.fileTree).toBe("src/main.ts");
     expect(data.pathTypes.get("src/main.ts")).toBe("blob");
     expect(data.treeTruncated).toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
   });
 
   it("fills in top-level folders a truncated listing left out, one level deep", async () => {
@@ -165,7 +165,7 @@ describe("getGithubData repository input bounds", () => {
     const data = await getGithubData("acme", "demo");
 
     expect(data.treeTruncated).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("accepts a file tree far larger than the model prompt excerpt", async () => {
@@ -250,6 +250,7 @@ describe("getGithubData repository input bounds", () => {
 
     await expect(getGithubData("acme", "demo")).resolves.toEqual({
       defaultBranch: "main",
+      ref: "main",
       fileTree: "src/user.login.ts\nsrc/main.ts",
       sourceBlobs: new Map(),
       readme: "# Demo",
@@ -261,7 +262,7 @@ describe("getGithubData repository input bounds", () => {
       ]),
       treeTruncated: false,
     });
-    expect(timeoutSpy).toHaveBeenCalledTimes(3);
+    expect(timeoutSpy).toHaveBeenCalledTimes(4);
     expect(timeoutSpy).toHaveBeenCalledWith(GITHUB_REQUEST_TIMEOUT_MS);
   });
 
@@ -500,7 +501,7 @@ describe("getGithubData repository input bounds", () => {
     expect(getGitHubApiHeaders).toHaveBeenCalledWith({
       githubPat: "github_pat_caller",
     });
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
   it("reports an empty repository when the tree endpoint returns 409", async () => {
@@ -685,5 +686,82 @@ describe("getGithubData repository input bounds", () => {
       getGithubData("acme", "demo", "caller", controller.signal),
     ).rejects.toThrow();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("getGithubData pins one commit", () => {
+  const COMMIT = "1234567890abcdef1234567890abcdef12345678";
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+  });
+
+  it("reads the tree at the branch's commit and reports that commit as the ref", async () => {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        const url = String(input);
+        urls.push(url);
+        if (url.endsWith("/repos/acme/demo")) {
+          return jsonResponse({ default_branch: "main", private: false, stargazers_count: 1 });
+        }
+        if (url.endsWith("/repos/acme/demo/branches/main")) {
+          return jsonResponse({ name: "main", commit: { sha: COMMIT } });
+        }
+        if (url.includes(`/git/trees/${COMMIT}?recursive=1`)) {
+          return jsonResponse({ truncated: false, tree: [{ path: "src/main.ts", type: "blob" }] });
+        }
+        if (url.endsWith("/repos/acme/demo/readme")) {
+          return jsonResponse({ size: 6, content: Buffer.from("# Demo").toString("base64"), encoding: "base64" });
+        }
+        throw new Error(`Unexpected GitHub URL: ${url}`);
+      }),
+    );
+
+    const data = await getGithubData("acme", "demo");
+
+    expect(data.ref).toBe(COMMIT);
+    expect(data.defaultBranch).toBe("main");
+    expect(urls.some((url) => url.includes("/git/trees/main"))).toBe(false);
+  });
+
+  it("falls back to the branch name, and says so, when the commit cannot be resolved", async () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    vi.stubGlobal(
+      "fetch",
+      createGitHubFetch({ truncated: false, tree: [{ path: "src/main.ts", type: "blob" }] }),
+    );
+
+    const data = await getGithubData("acme", "demo");
+
+    expect(data.ref).toBe("main");
+    expect(info.mock.calls.some(([line]) => String(line).includes("generate.github.commit_unresolved"))).toBe(true);
+  });
+
+  it("refuses a branch answer whose commit is not a Git object ID", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        const url = String(input);
+        if (url.endsWith("/repos/acme/demo")) {
+          return jsonResponse({ default_branch: "main", private: false, stargazers_count: 1 });
+        }
+        if (url.endsWith("/repos/acme/demo/branches/main")) {
+          return jsonResponse({ commit: { sha: "../../evil" } });
+        }
+        if (url.includes("/git/trees/main?recursive=1")) {
+          return jsonResponse({ truncated: false, tree: [{ path: "src/main.ts", type: "blob" }] });
+        }
+        if (url.endsWith("/repos/acme/demo/readme")) {
+          return jsonResponse({ size: 6, content: Buffer.from("# Demo").toString("base64"), encoding: "base64" });
+        }
+        throw new Error(`Unexpected GitHub URL: ${url}`);
+      }),
+    );
+
+    await expect(getGithubData("acme", "demo")).resolves.toMatchObject({ ref: "main" });
   });
 });

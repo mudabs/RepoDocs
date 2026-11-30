@@ -301,7 +301,7 @@ export async function fetchSourceContext(params: {
             } else {
               source = await readPublicSource({
                 ...params,
-                branch: params.githubData.defaultBranch,
+                branch: params.githubData.ref,
                 path,
                 blob,
                 signal,

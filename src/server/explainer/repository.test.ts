@@ -89,6 +89,7 @@ describe("readRepositoryForVideo", () => {
   it("takes display metadata from the one repository read", async () => {
     vi.mocked(getGithubData).mockResolvedValue({
       defaultBranch: "main",
+      ref: "main",
       fileTree: "src/main.ts",
       readme: "# B",
       isPrivate: false,

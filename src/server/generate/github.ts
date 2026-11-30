@@ -36,6 +36,11 @@ export interface SourceBlob {
 
 export interface GithubData {
   defaultBranch: string;
+  /**
+   * What the tree, source and links are read at: the commit the default branch pointed at, or the branch name when
+   * GitHub did not say which commit that is (then links follow the branch).
+   */
+  ref: string;
   fileTree: string;
   readme: string;
   isPrivate: boolean;
@@ -247,6 +252,30 @@ async function fetchJson<T>(
     throw new Error("GitHub returned an unexpected not-modified response.");
   }
   return result.value;
+}
+
+/**
+ * The commit a branch points at now. Reading the tree, the source and building links from this one commit keeps a
+ * diagram to one snapshot, and its links keep working after later pushes.
+ */
+async function getBranchCommitSha(
+  username: string,
+  repo: string,
+  branch: string,
+  headers: HeadersInit,
+  signal?: AbortSignal,
+): Promise<string> {
+  const data = await fetchJson<{ commit?: { sha?: unknown } }>(
+    `https://api.github.com/repos/${username}/${repo}/branches/${encodeURIComponent(branch)}`,
+    headers,
+    REPOSITORY_NOT_FOUND_ERROR,
+    signal,
+  );
+  const sha = data.commit?.sha;
+  if (typeof sha !== "string" || !GIT_SHA.test(sha)) {
+    throw new Error("GitHub did not return the default branch's commit.");
+  }
+  return sha;
 }
 
 async function getRepoMetadata(
@@ -550,11 +579,24 @@ async function fetchGithubData(
     throw new Error(PRIVATE_REPOSITORY_AUTH_REQUIRED_ERROR);
   }
 
+  let ref = defaultBranch;
+  try {
+    ref = await getBranchCommitSha(username, repo, defaultBranch, headers, signal);
+  } catch (error) {
+    signal?.throwIfAborted();
+    // Not fatal: the diagram is still right for the branch, only its links follow the branch instead of one commit.
+    console.info(
+      JSON.stringify({
+        event: "generate.github.commit_unresolved",
+        error: error instanceof Error ? error.message : String(error),
+      }),
+    );
+  }
   const [tree, readmeResult] = await Promise.all([
     getFileTree(
       username,
       repo,
-      defaultBranch,
+      ref,
       headers,
       !hasCallerGithubPat && !isPrivate,
       signal,
@@ -572,6 +614,7 @@ async function fetchGithubData(
 
   return {
     ...metadata,
+    ref,
     fileTree: tree.fileTree,
     readme: readmeResult.ok ? readmeResult.value : "",
     pathTypes: tree.pathTypes,

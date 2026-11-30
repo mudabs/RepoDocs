@@ -815,7 +815,7 @@ export async function POST(request: Request) {
             graph: validGraph,
             username,
             repo,
-            branch: githubData.defaultBranch,
+            branch: githubData.ref,
             pathTypes: githubData.pathTypes,
           });
           recordTiming("diagram_compile", diagramCompileStartedAt);

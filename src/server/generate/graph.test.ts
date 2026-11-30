@@ -733,3 +733,19 @@ describe("edge evidence paths", () => {
     );
   });
 });
+
+describe("pinned file links", () => {
+  it("links each component to its file at the commit the diagram was read from", () => {
+    const commit = "1234567890abcdef1234567890abcdef12345678";
+    const diagram = compileDiagramGraph({
+      username: "acme",
+      repo: "demo",
+      branch: commit,
+      graph: { groups: [], nodes: [nodeFixture("api", "src/api/server.ts")], edges: [] },
+      pathTypes: new Map([["src/api/server.ts", "blob"]]),
+    });
+
+    expect(diagram).toContain(`https://github.com/acme/demo/blob/${commit}/src/api/server.ts`);
+    expect(diagram).not.toContain("/blob/main/");
+  });
+});

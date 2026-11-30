@@ -21,6 +21,7 @@ const blobHash = (text: string) =>
 function repo(paths = ["src/main.ts"], text = source): GithubData {
   return {
     defaultBranch: "main",
+    ref: "main",
     fileTree: paths.join("\n"),
     readme: "",
     isPrivate: false,
@@ -189,7 +190,7 @@ describe("bounded source ingestion", () => {
     const result = await fetchSourceContext({
       username: "owner",
       repo: "repo",
-      githubData: { ...repo([path]), defaultBranch: "release/v2" },
+      githubData: { ...repo([path]), defaultBranch: "release/v2", ref: "release/v2" },
       selectedPaths: [path],
     });
     expect(result.paths).toEqual([path]);
@@ -248,6 +249,7 @@ describe("source index", () => {
     const paths = Object.keys(files);
     return {
       defaultBranch: "main",
+      ref: "main",
       fileTree: paths.join("\n"),
       readme: "",
       isPrivate: false,
