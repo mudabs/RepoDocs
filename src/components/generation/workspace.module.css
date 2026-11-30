@@ -3,11 +3,11 @@
   --paper: hsl(var(--background));
   --surface: hsl(var(--neo-panel));
   --wash: hsl(var(--neo-panel-muted));
-  --ink: #291b35;
-  --muted: #6d5282;
-  --line: #a17bbd;
-  --edge: #33203f;
-  --hard-shadow: #33203f;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #cbd5e1;
+  --edge: hsl(var(--border));
+  --hard-shadow: transparent;
   --accent: hsl(var(--neo-link));
   color: var(--ink);
 }
@@ -21,13 +21,13 @@
 }
 :global(.dark) .workspace,
 :global(.dark) .controlsTheme {
-  --surface: #26202f;
-  --wash: #302638;
-  --ink: #eee3f7;
-  --muted: #ab9cb8;
-  --line: #75588c;
-  --edge: #9677ae;
-  --hard-shadow: #09060e;
+  --surface: hsl(var(--neo-panel));
+  --wash: hsl(var(--neo-subtle));
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #334155;
+  --edge: hsl(var(--border));
+  --hard-shadow: transparent;
   --accent: #c49bed;
 }
 .fold {
@@ -67,10 +67,10 @@
   gap: 12px;
   min-height: 64px;
   padding: 9px 10px 9px 18px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 8px;
   background: var(--surface);
-  box-shadow: 4px 4px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
 }
 .repositoryControl > svg {
   flex-shrink: 0;
@@ -99,9 +99,9 @@
   flex-shrink: 0;
   min-height: 42px;
   padding: 0 14px;
-  border: 1.5px solid #33203f;
+  border: 1px solid var(--edge);
   border-radius: 5px;
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
   font-size: 12px;
   font-weight: 600;
   color: #261333;
@@ -211,7 +211,7 @@
 }
 .detailBody {
   padding: 7px 0 2px 13px;
-  border-left: 2px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 .detailRow {
   display: flex;
@@ -281,9 +281,9 @@
   gap: 8px;
   min-height: 44px;
   padding: 9px 16px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  box-shadow: 3px 3px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
   color: var(--ink);
   background: var(--surface);
   font-size: 13px;
@@ -370,10 +370,10 @@
   right: 0;
   width: min(348px, calc(100vw - 44px));
   padding: 12px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 7px;
   background: var(--surface);
-  box-shadow: 3px 3px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
   opacity: 0;
   transform: translateY(-4px) scale(0.97);
   transform-origin: calc(100% - 55px) top;
@@ -400,9 +400,9 @@
   width: 100%;
   min-height: 44px;
   padding: 10px 8px;
-  border: 2px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 5px;
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
   background: var(--wash);
   color: var(--ink);
   font-size: 12px;
@@ -475,9 +475,9 @@
 }
 .chart :global(.pointer-events-auto) {
   background: var(--surface);
-  border: 1.5px solid var(--edge);
+  border: 1px solid var(--edge);
   border-radius: 5px;
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
   color: var(--ink);
   --tw-ring-shadow: 0 0 transparent;
 }
