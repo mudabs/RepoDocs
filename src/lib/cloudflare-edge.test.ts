@@ -277,7 +277,7 @@ describe("containerRefusal", () => {
     });
     expect(containerRefusal("POST", url.pathname, null, url)).toEqual({
       status: 403,
-      error: "Video generation must come from GitDiagram.",
+      error: "Video generation must come from RepoDocs.",
     });
     expect(
       containerRefusal(
@@ -288,7 +288,7 @@ describe("containerRefusal", () => {
       ),
     ).toEqual({
       status: 403,
-      error: "Video downloads must come from GitDiagram.",
+      error: "Video downloads must come from RepoDocs.",
     });
     expect(
       containerRefusal("POST", url.pathname, "not a url", url)?.status,

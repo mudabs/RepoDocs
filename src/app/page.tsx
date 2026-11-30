@@ -17,7 +17,7 @@ const HOME_DESCRIPTION = VIDEOS_ENABLED
   : "Turn any GitHub repository into an interactive architecture diagram for quick codebase understanding.";
 
 export const metadata: Metadata = {
-  title: "GitDiagram - Visualize Any GitHub Repository",
+  title: "RepoDocs - Visualize Any GitHub Repository",
   description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
@@ -31,7 +31,7 @@ const applicationJsonLd = {
     {
       "@type": "WebApplication",
       "@id": `${SITE_URL}/#app`,
-      name: "GitDiagram",
+      name: "RepoDocs",
       url: SITE_URL,
       description: `${HOME_DESCRIPTION} Replace "hub" with "diagram" in any GitHub URL (github.com/owner/repo becomes gitdiagram.com/owner/repo) to open the repository's diagram.`,
       applicationCategory: "DeveloperApplication",
@@ -45,19 +45,19 @@ const applicationJsonLd = {
         "Export as PNG or Mermaid",
         "Private repositories with your own GitHub token",
         ...(VIDEOS_ENABLED ? ["Narrated one-minute explainer videos"] : []),
-        "Markdown for AI agents at gitdiagram.com/owner/repo.md",
+        "Markdown for AI agents at /owner/repo.md",
       ],
       sameAs: [GITHUB_REPO_URL],
       creator: {
         "@type": "Person",
-        name: "Ahmed Khaleel",
-        url: "https://ahmedkhaleel.com",
+        name: "mudabs",
+        url: "https://github.com/mudabs",
       },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "GitDiagram",
+      name: "RepoDocs",
       url: SITE_URL,
     },
   ],

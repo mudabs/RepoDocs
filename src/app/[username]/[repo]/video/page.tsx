@@ -98,13 +98,13 @@ export async function generateMetadata({
     url: `${SITE_URL}/${username.toLowerCase()}/${repo.toLowerCase()}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: "GitDiagram repository preview",
+    alt: "RepoDocs repository preview",
   };
 
   // No video yet: nothing to preview or index until one is made.
   if (!summary) {
-    const title = `${username}/${repo} video tour | GitDiagram`;
-    const description = `Watch or make a one-minute video tour of ${username}/${repo} on GitDiagram.`;
+    const title = `${username}/${repo} video tour | RepoDocs`;
+    const description = `Watch or make a one-minute video tour of ${username}/${repo} on RepoDocs.`;
     return {
       title,
       description,
@@ -114,7 +114,7 @@ export async function generateMetadata({
         title,
         description,
         url: `${SITE_URL}${path}`,
-        siteName: "GitDiagram",
+        siteName: "RepoDocs",
         type: "website",
         images: [fallbackImage],
       },
@@ -122,13 +122,13 @@ export async function generateMetadata({
         card: "summary_large_image",
         title,
         description,
-        creator: "@ahmedkhaleel2004",
+        creator: "@mudabs",
         images: [fallbackImage],
       },
     };
   }
 
-  const title = `${username}/${repo}, explained in a minute | GitDiagram`;
+  const title = `${username}/${repo}, explained in a minute | RepoDocs`;
   const description =
     summary.opening ||
     `A narrated one-minute video tour of ${username}/${repo}: what it does and how it works.`;
@@ -150,7 +150,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${SITE_URL}${path}`,
-      siteName: "GitDiagram",
+      siteName: "RepoDocs",
       type: "video.other",
       images: [image],
       ...(files.mp4
@@ -170,7 +170,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      creator: "@ahmedkhaleel2004",
+      creator: "@mudabs",
       images: [image],
     },
   };
@@ -197,7 +197,7 @@ function videoJsonLd(username: string, repo: string, summary: VideoSummary) {
       name: `${username}/${repo}`,
       codeRepository: `https://github.com/${username}/${repo}`,
     },
-    publisher: { "@type": "Organization", name: "GitDiagram", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "RepoDocs", url: SITE_URL },
     // Summaries cached before `seconds` was recorded leave it out.
     // Summaries cached before the transcript was recorded leave it out.
     ...(summary.transcript ? { transcript: summary.transcript } : {}),

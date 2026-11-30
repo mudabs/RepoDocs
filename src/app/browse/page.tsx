@@ -40,8 +40,8 @@ export async function generateMetadata({
   return {
     title:
       plainPage > 1
-        ? `Browse Diagrams, page ${plainPage} | GitDiagram`
-        : "Browse Diagrams | GitDiagram",
+        ? `Browse Diagrams, page ${plainPage} | RepoDocs`
+        : "Browse Diagrams | RepoDocs",
     description: DESCRIPTION,
     alternates: {
       canonical: plainPage > 1 ? `/browse?page=${plainPage}` : "/browse",
@@ -55,7 +55,7 @@ export const dynamic = "force-dynamic";
 // site's chrome (one quiet line under the catalog).
 const GUIDES: ReadonlyArray<readonly [string, string]> = [
   ["/visualize-codebase", "How to visualize a codebase"],
-  ["/compare/deepwiki", "GitDiagram vs DeepWiki"],
+  ["/compare/deepwiki", "RepoDocs vs DeepWiki"],
   ["/compare/sourcegraph", "vs Sourcegraph"],
   ["/compare/mermaid", "vs Mermaid"],
   ["/best-codebase-visualization-tools", "all comparisons"],

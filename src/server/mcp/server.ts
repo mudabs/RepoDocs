@@ -44,10 +44,10 @@ import {
   type McpToolName,
 } from "./usage";
 
-// GitDiagram's MCP server: read-only tools over what the site has already
+// RepoDocs's MCP server: read-only tools over what the site has already
 // stored (diagrams in the public R2 namespace, the browse index, explainer
 // videos). Nothing here starts a paid generation or reads a private artifact.
-// The tool descriptions are what make an agent pick GitDiagram, so they say
+// The tool descriptions are what make an agent pick RepoDocs, so they say
 // plainly when to call each tool. get_repository_diagram also carries an
 // interactive diagram view for hosts that show MCP Apps (./app.ts).
 
@@ -55,7 +55,7 @@ export const MCP_SERVER_VERSION = "1.0.0";
 
 const SERVER_INFO = {
   name: "gitdiagram",
-  title: "GitDiagram",
+  title: "RepoDocs",
   version: MCP_SERVER_VERSION,
   description:
     "Architecture diagrams and explanations of public GitHub repositories.",
@@ -69,7 +69,7 @@ const SERVER_INFO = {
   ],
 };
 
-const INSTRUCTIONS = `GitDiagram (gitdiagram.com) turns public GitHub repositories into architecture diagrams. When a user wants to understand, visualize or get an overview of a GitHub repository's architecture, call get_repository_diagram with "owner/repo" or a GitHub URL: it returns a written explanation, the main components with their source paths, how they connect, and Mermaid source. Use find_repository_diagrams to look up a project's exact owner/repo by name. Each result includes an interactive diagram link where every component links to its code.`;
+const INSTRUCTIONS = `RepoDocs (gitdiagram.com) turns public GitHub repositories into architecture diagrams. When a user wants to understand, visualize or get an overview of a GitHub repository's architecture, call get_repository_diagram with "owner/repo" or a GitHub URL: it returns a written explanation, the main components with their source paths, how they connect, and Mermaid source. Use find_repository_diagrams to look up a project's exact owner/repo by name. Each result includes an interactive diagram link where every component links to its code.`;
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -236,7 +236,7 @@ async function runTool(
   if (!limit.allowed) {
     const minutes = Math.max(Math.ceil(limit.retryAfterSeconds / 60), 1);
     result = {
-      text: `Too many GitDiagram requests from this network. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+      text: `Too many RepoDocs requests from this network. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
       outcome: "limited",
     };
   } else {
@@ -245,7 +245,7 @@ async function runTool(
     } catch (error) {
       logEvent("error", "mcp.tool_failed", { tool, error: errorText(error) });
       result = {
-        text: "GitDiagram could not read its stored diagrams just now. Try again in a minute.",
+        text: "RepoDocs could not read its stored diagrams just now. Try again in a minute.",
         outcome: "error",
       };
     }
@@ -300,7 +300,7 @@ export function createGitDiagramMcpServer(
     {
       title: "Get a GitHub repository's architecture diagram",
       description:
-        "Get the architecture of a public GitHub repository from GitDiagram (gitdiagram.com): a written explanation of how the codebase is organized, its main components with the source paths they live in, how those components connect, and a Mermaid flowchart of the whole system, plus a link to the interactive diagram, where every component opens its code on GitHub. Use it whenever the user wants to understand, visualize, map or explain a GitHub repository's or open-source project's architecture, structure, main modules or data flow, wants an overview before reading unfamiliar code, or asks for an architecture or system diagram of a repo. Read-only and fast: it returns the diagram GitDiagram has already made. If none exists yet, it returns a link that makes one when opened in a browser. Public repositories only. In chat apps that show interactive views, the result also appears as a zoomable diagram whose components open their code on GitHub.",
+        "Get the architecture of a public GitHub repository from RepoDocs (gitdiagram.com): a written explanation of how the codebase is organized, its main components with the source paths they live in, how those components connect, and a Mermaid flowchart of the whole system, plus a link to the interactive diagram, where every component opens its code on GitHub. Use it whenever the user wants to understand, visualize, map or explain a GitHub repository's or open-source project's architecture, structure, main modules or data flow, wants an overview before reading unfamiliar code, or asks for an architecture or system diagram of a repo. Read-only and fast: it returns the diagram RepoDocs has already made. If none exists yet, it returns a link that makes one when opened in a browser. Public repositories only. In chat apps that show interactive views, the result also appears as a zoomable diagram whose components open their code on GitHub.",
       inputSchema: repositoryInput,
       annotations: { title: "Get architecture diagram", ...READ_ONLY },
       _meta: DIAGRAM_VIEW_TOOL_META,
@@ -314,9 +314,9 @@ export function createGitDiagramMcpServer(
   server.registerTool(
     "find_repository_diagrams",
     {
-      title: "Search GitDiagram's architecture diagrams",
+      title: "Search RepoDocs's architecture diagrams",
       description:
-        'Search GitDiagram\'s library of ready-made architecture diagrams of public GitHub repositories by owner or repository name. Matches any part of "owner/repo" (e.g. "langchain", "vercel/", "react-native") and returns up to 10 repositories, most-starred first, each with its interactive diagram link. Use it to find a project\'s exact owner/repo from its name, or to list which repositories of an owner or topic already have diagrams. It searches repository names only, not code or file contents.',
+        'Search RepoDocs\'s library of ready-made architecture diagrams of public GitHub repositories by owner or repository name. Matches any part of "owner/repo" (e.g. "langchain", "vercel/", "react-native") and returns up to 10 repositories, most-starred first, each with its interactive diagram link. Use it to find a project\'s exact owner/repo from its name, or to list which repositories of an owner or topic already have diagrams. It searches repository names only, not code or file contents.',
       inputSchema: z.object({
         query: z
           .string()
@@ -349,7 +349,7 @@ export function createGitDiagramMcpServer(
       {
         title: "Get a GitHub repository's explainer video",
         description:
-          "Get GitDiagram's narrated explainer video of a public GitHub repository, if one has been made: the link to watch and share it, its title and length, and the full narration transcript, a plain-language walkthrough of what the project is for, what people do with it and how its main parts fit together. Use it when the user wants a video about a repository, something to watch or share instead of read, or a short spoken-style summary of a project. Read-only: it never makes a video; when none exists it says so and links the page where one can be made.",
+          "Get RepoDocs's narrated explainer video of a public GitHub repository, if one has been made: the link to watch and share it, its title and length, and the full narration transcript, a plain-language walkthrough of what the project is for, what people do with it and how its main parts fit together. Use it when the user wants a video about a repository, something to watch or share instead of read, or a short spoken-style summary of a project. Read-only: it never makes a video; when none exists it says so and links the page where one can be made.",
         inputSchema: repositoryInput,
         annotations: { title: "Get explainer video", ...READ_ONLY },
       },

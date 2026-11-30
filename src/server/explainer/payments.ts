@@ -124,7 +124,7 @@ export async function createVideoCheckout(params: {
           product_data: {
             name: `Explainer video of ${username}/${repo}`,
             description:
-              "A narrated video of the repository, about 90 seconds long, made by GitDiagram. It stays free for everyone to watch. If it can't be made, you get your money back.",
+              "A narrated video of the repository, about 90 seconds long, made by RepoDocs. It stays free for everyone to watch. If it can't be made, you get your money back.",
           },
         },
       },
@@ -135,7 +135,7 @@ export async function createVideoCheckout(params: {
     client_reference_id: params.visitorId,
     metadata,
     payment_intent_data: {
-      description: `GitDiagram video of ${username}/${repo}`,
+      description: `RepoDocs video of ${username}/${repo}`,
       metadata,
     },
     success_url: `${watch}?paid={CHECKOUT_SESSION_ID}`,

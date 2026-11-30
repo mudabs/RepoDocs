@@ -83,10 +83,10 @@ export function HeaderClient({ starCount }: HeaderClientProps) {
         <Link href="/" className="flex items-center">
           <span className="text-[clamp(1.25rem,6vw,1.5rem)] font-semibold sm:text-xl">
             <span className="text-black transition-colors duration-200 hover:text-gray-600 dark:text-white dark:hover:text-[hsl(var(--neo-button-hover))]">
-              Git
+              Repo
             </span>
             <span className="text-purple-600 transition-colors duration-200 hover:text-purple-500 dark:text-[hsl(var(--neo-button))] dark:hover:text-[hsl(var(--neo-button-hover))]">
-              Diagram
+              Docs
             </span>
           </span>
         </Link>

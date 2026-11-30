@@ -109,7 +109,7 @@ export default function MainCard({ sponsor = true }: { sponsor?: boolean }) {
                   className={buttonClasses(
                     "outline",
                     `${CHIP_CLASS} ${
-                      name === "GitDiagram" ? "hidden sm:inline-flex" : ""
+                      name === "RepoDocs" ? "hidden sm:inline-flex" : ""
                     }`,
                   )}
                   onClick={(e) => handleExampleClick(path, e)}

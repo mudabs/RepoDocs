@@ -12,7 +12,7 @@ import { SITE_URL } from "~/lib/site";
 import { chunkReloadScript } from "~/lib/chunk-reload";
 
 export const metadata: Metadata = {
-  title: "GitDiagram",
+  title: "RepoDocs",
   description:
     "Turn any GitHub repository into an interactive diagram for visualization in seconds.",
   metadataBase: new URL(SITE_URL),
@@ -34,30 +34,25 @@ export const metadata: Metadata = {
     "software development",
     "open source",
     "open source software",
-    "ahmedkhaleel2004",
-    "ahmed khaleel",
-    "gitdiagram",
-    "gitdiagram.com",
+    "repodocs",
   ],
-  authors: [
-    { name: "Ahmed Khaleel", url: "https://github.com/ahmedkhaleel2004" },
-  ],
-  creator: "Ahmed Khaleel",
+  authors: [{ name: "mudabs", url: "https://github.com/mudabs" }],
+  creator: "mudabs",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: "GitDiagram - Repository to Diagram in Seconds",
+    title: "RepoDocs - Repository to Diagram in Seconds",
     description:
       "Turn any GitHub repository into an interactive diagram for visualization.",
-    siteName: "GitDiagram",
+    siteName: "RepoDocs",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GitDiagram - Repository to Diagram in Seconds",
+    title: "RepoDocs - Repository to Diagram in Seconds",
     description:
       "Turn any GitHub repository into an interactive diagram for visualization.",
-    creator: "@ahmedkhaleel2004",
+    creator: "@mudabs",
   },
   robots: {
     index: true,

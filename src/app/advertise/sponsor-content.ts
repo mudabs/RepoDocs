@@ -6,9 +6,10 @@ import {
 } from "~/lib/sponsor-campaign";
 import { sponsorCreatives } from "~/lib/sponsor-creative";
 import type { SponsorStats } from "~/server/sponsor-stats";
+import { CONTACT_EMAIL } from "~/lib/site";
 
-export const SPONSOR_EMAIL_ADDRESS = "ahmed@gitdiagram.com";
-export const SPONSOR_EMAIL = `mailto:${SPONSOR_EMAIL_ADDRESS}?subject=Advertising%20on%20GitDiagram`;
+export const SPONSOR_EMAIL_ADDRESS = CONTACT_EMAIL;
+export const SPONSOR_EMAIL = `mailto:${SPONSOR_EMAIL_ADDRESS}?subject=Advertising%20on%20RepoDocs`;
 export const SPONSOR_PRICE = "$999";
 export const SPONSOR_EXCLUSIVE_PRICE = "$3,499";
 export const sponsorFits = [

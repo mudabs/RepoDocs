@@ -129,11 +129,11 @@ describe("the diagram view", () => {
     expect(mocks.openLink).toHaveBeenCalledTimes(1);
   });
 
-  it("opens the diagram on GitDiagram and asks for full screen", async () => {
+  it("opens the diagram on RepoDocs and asks for full screen", async () => {
     await showResult({ content: [], _meta: { [DIAGRAM_META_KEY]: PAYLOAD } });
     const buttons = Array.from(view().querySelectorAll("button"));
     buttons
-      .find((button) => button.textContent === "Open in GitDiagram")!
+      .find((button) => button.textContent === "Open in RepoDocs")!
       .click();
     expect(mocks.openLink).toHaveBeenCalledWith({
       url: "https://gitdiagram.com/fastapi/fastapi",
@@ -161,10 +161,10 @@ describe("the diagram view", () => {
 
   it("shows the tool's own message when there is no diagram to draw", async () => {
     await showResult({
-      content: [{ type: "text", text: "Too many GitDiagram requests.\nMore." }],
+      content: [{ type: "text", text: "Too many RepoDocs requests.\nMore." }],
       isError: true,
     });
-    expect(view().textContent).toBe("Too many GitDiagram requests.");
+    expect(view().textContent).toBe("Too many RepoDocs requests.");
   });
 
   it("falls back to a link when Mermaid cannot draw the diagram", async () => {

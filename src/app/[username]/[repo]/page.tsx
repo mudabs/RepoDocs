@@ -64,7 +64,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${SITE_URL}${repositoryPath}`,
-      siteName: "GitDiagram",
+      siteName: "RepoDocs",
       type: "article",
       images: [image],
     },
@@ -72,7 +72,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      creator: "@ahmedkhaleel2004",
+      creator: "@mudabs",
       images: [image],
     },
   };

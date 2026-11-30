@@ -8,8 +8,13 @@ interface GitHubRepoResponse {
   stargazers_count: number;
 }
 
-const GITHUB_REPO_URL =
-  "https://api.github.com/repos/ahmedkhaleel2004/gitdiagram";
+import { GITHUB_REPO_URL as SOURCE_REPO_URL } from "~/lib/site";
+
+// The configured source repository's API URL, or null when the link is not a repository (then no count is shown).
+const repoMatch = /github\.com\/([^/]+)\/([^/?#]+)/.exec(SOURCE_REPO_URL);
+const GITHUB_REPO_URL = repoMatch
+  ? `https://api.github.com/repos/${repoMatch[1]}/${repoMatch[2].replace(/\.git$/, "")}`
+  : null;
 // The header shows this on every page, and a page's cache lifetime is the
 // shortest revalidate read while rendering it: at five minutes this capped
 // every page (repository pages are meant to keep six hours) and made the
@@ -28,6 +33,9 @@ const shortenPageLifetime = unstable_cache(
 );
 
 async function fetchRepository(asGitHubApp: boolean) {
+  if (!GITHUB_REPO_URL) {
+    throw new Error("No source repository configured for the star count");
+  }
   return fetch(GITHUB_REPO_URL, {
     cache: "no-store",
     headers: await getGitHubApiHeaders({ allowGitHubAppAuth: asGitHubApp }),
@@ -64,6 +72,10 @@ const readStarCount = unstable_cache(
 );
 
 export async function getStarCount() {
+  // No repository configured (NEXT_PUBLIC_GITHUB_REPO_URL is a profile or unset): show no count.
+  if (!GITHUB_REPO_URL) {
+    return null;
+  }
   try {
     return await readStarCount();
   } catch (error) {

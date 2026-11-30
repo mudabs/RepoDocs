@@ -8,7 +8,7 @@ import { JsonLd } from "~/components/json-ld";
 import HomePage from "./page";
 
 describe("home page", () => {
-  it("describes GitDiagram as a free web application with the URL trick", () => {
+  it("describes RepoDocs as a free web application with the URL trick", () => {
     const children = (
       HomePage().props as { children: ReactNode[] }
     ).children.filter(isValidElement);

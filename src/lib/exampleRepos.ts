@@ -1,6 +1,6 @@
 export const exampleRepos = {
   FastAPI: "/fastapi/fastapi",
-  GitDiagram: "/ahmedkhaleel2004/gitdiagram",
+  Proctor: "/mudabs/proctor",
   Flask: "/pallets/flask",
   Monkeytype: "/monkeytypegame/monkeytype",
 };

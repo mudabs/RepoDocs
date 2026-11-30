@@ -26,7 +26,7 @@ function guideJsonLd(videos: boolean) {
   const url = `${SITE_URL}${GUIDE_PATH}`;
   const publisher = {
     "@type": "Organization",
-    name: "GitDiagram",
+    name: "RepoDocs",
     url: SITE_URL,
   };
   return {
@@ -62,7 +62,7 @@ function guideJsonLd(videos: boolean) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "GitDiagram",
+            name: "RepoDocs",
             item: SITE_URL,
           },
           {

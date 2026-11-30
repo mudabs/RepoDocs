@@ -314,7 +314,7 @@ describe("repository page", () => {
       {
         "@type": "ListItem",
         position: 1,
-        name: "GitDiagram",
+        name: "RepoDocs",
         item: "https://gitdiagram.com",
       },
       {

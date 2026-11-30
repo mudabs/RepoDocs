@@ -34,7 +34,7 @@ export const storedCredentialSchema = z
 export interface CredentialStatus {
   openaiApiKeyConfigured: boolean;
   githubPatConfigured: boolean;
-  /** Signed in with "Continue with GitHub" (the GitDiagram Private Repos app). */
+  /** Signed in with "Continue with GitHub" (the RepoDocs Private Repos app). */
   githubAppConnected: boolean;
   githubLogin: string | null;
 }

@@ -12,7 +12,7 @@ import { getVideoPage } from "~/server/explainer/catalog";
 import { isVideoExplainerEnabled } from "~/server/explainer/config";
 import { errorText, logEvent } from "~/server/log";
 
-const title = "GitHub Reels | GitDiagram";
+const title = "GitHub Reels | RepoDocs";
 const description =
   "Swipe through one-minute video tours of GitHub's biggest repositories.";
 
@@ -20,7 +20,7 @@ const image = (path: string) => ({
   url: path,
   width: 1200,
   height: 630,
-  alt: "GitDiagram",
+  alt: "RepoDocs",
 });
 
 export const metadata: Metadata = {
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/reels`,
     title,
     description,
-    siteName: "GitDiagram",
+    siteName: "RepoDocs",
     images: [image("/opengraph-image.png")],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    creator: "@ahmedkhaleel2004",
+    creator: "@mudabs",
     images: [image("/twitter-image.png")],
   },
 };

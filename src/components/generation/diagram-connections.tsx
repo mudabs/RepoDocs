@@ -49,7 +49,7 @@ export function DiagramConnections({
       <div id={id} hidden={!expanded}>
         {expanded && unchecked && (
           <p className={`${notes.prose} ${styles.note}`}>
-            This diagram was made before GitDiagram checked connections against
+            This diagram was made before RepoDocs checked connections against
             the code. Regenerate it to see the file behind each arrow.
           </p>
         )}

@@ -1,6 +1,6 @@
 import type { MermaidConfig } from "mermaid";
 
-// How GitDiagram renders Mermaid, shared by the site's diagram viewer
+// How RepoDocs renders Mermaid, shared by the site's diagram viewer
 // (src/components/mermaid-diagram.tsx) and the diagram view shown inside AI
 // chat apps (src/mcp-app/), so a diagram looks the same everywhere.
 
